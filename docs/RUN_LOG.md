@@ -73,15 +73,15 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 20:54, T00 M1 committed (seed and geometry, 205 unit tests pass), 25 active minutes
 - 21:00, T00 M2 committed (stars fitted, all thirteen looked at), 31 active minutes
 - 21:07, T00 M3 committed, T00 done; gate PASSED in 154 s; 38 active minutes
-- 21:09, review round 1 sent to Codex Astra, 40 active minutes
-- 21:15, review round 1 returned (15 findings), 46 active minutes
-- 21:29, repairs batch gated (PASSED, 160.5 s), 60 active minutes
-- 21:31, confirmation round 2 sent, 62 active minutes
-- 21:34, round 2 returned: finding 1 still open; the reserve used (agreed in A7)
-- 21:40, reserve repair gated (PASSED, 32 cases, 163.2 s), 71 active minutes
-- 21:41, reserve confirmation (round 3 of 3) sent, 72 active minutes
-- 21:46, round 3 returned: finding 1 still open; count and reserve used up
-- 21:50, DC-01 measured and written, 81 active minutes
+- 21:08, review round 1 sent to Codex Astra (request file 21:08:21), 39 active minutes
+- 21:15, review round 1 returned (output file 21:15:16; 15 findings), 46 active minutes
+- 21:29, repairs batch gated (PASSED, 160.5 s; clock 21:29:04) and committed, 60 active minutes
+- 21:30, confirmation round 2 sent (request file 21:29:45), 61 active minutes
+- 21:34, round 2 returned (output file 21:34:03): finding 1 still open; the reserve used (agreed in A7)
+- 21:38, reserve repair gated (PASSED, 32 cases, 163.2 s) and committed (21:38:37), 69 active minutes
+- 21:39, reserve confirmation (round 3 of 3) sent (request file 21:38:46), 70 active minutes
+- 21:41, round 3 returned (output file 21:40:49): finding 1 still open; count and reserve used up
+- 21:43, DC-01 measured and written (commit 21:42:49), 74 active minutes. Note: the lines from 21:08 to 21:41 were first written from estimates; corrected here from the request and output files and the commits
 
 **Waits on the operator.**
 
@@ -94,7 +94,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
-| DC-01 | 2026-12-12 21:50 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | asked | |
+| DC-01 | 2026-12-12 21:43 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | asked | |
 
 ### DC-01
 
@@ -114,8 +114,8 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
 | 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09; output file 21:15 | the product at 2ec7749 | Codex, `codex exec -s read-only` | gpt-6.2-astra (header of the output) | 15: 4 marked BLOCKS, 11 LESS; 2 of them in checks | 15 of 15; blockers: 4 (R1 light from creases jutting into a star's room, R3 edge ids, R2 sparkle and pulse on short creases) | 6b19362: 4 blockers and 5 more fixed; 6 written down as limits (triage-1.md in the review folder) |
-| 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:31; output file 21:34 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 9 checked: 6 fixed, finding 1 not fixed (BLOCKS R1), 5 and 12 partly; 3 side effects, LESS | finding 1 confirmed open (a repair that was incomplete); the rest LESS, written down as limits (triage-2.md) | daed894 (the reserve repair) |
-| 3 of 3 (the reserve: confirmation of the one repair to finding 1; given that change alone) | sent 21:41; output file 21:40 by its time stamp, read 21:46 | 7676667..daed894 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 2: finding 1 still open, BLOCKS R1 (a segment can pass two jutting creases; one is kept); the new case can fail if the renderer steps its scale down, LESS | finding 1 confirmed by a diagnostic build (below); the case finding confirmed by reading | not repaired: the count and the reserve are used up, and two repairs of this behaviour have failed; DC-01 |
+| 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:30 (request file 21:29:45); output file 21:34:03 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 9 checked: 6 fixed, finding 1 not fixed (BLOCKS R1), 5 and 12 partly; 3 side effects, LESS | finding 1 confirmed open (a repair that was incomplete); the rest LESS, written down as limits (triage-2.md) | daed894 (the reserve repair) |
+| 3 of 3 (the reserve: confirmation of the one repair to finding 1; given that change alone) | sent 21:39 (request file 21:38:46); output file 21:40:49 | 7676667..daed894 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 2: finding 1 still open, BLOCKS R1 (a segment can pass two jutting creases; one is kept); the new case can fail if the renderer steps its scale down, LESS | finding 1 confirmed by a diagnostic build (below); the case finding confirmed by reading | not repaired: the count and the reserve are used up, and two repairs of this behaviour have failed; DC-01 |
 
 ## Decisions made for the operator
 
