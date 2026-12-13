@@ -87,7 +87,9 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 
 - [x] 2026-12-12 21:29 M4 Repairs of review round 1, one batch (findings 1 to 5, 8, 9, 12, 13): light from creases that jut into a star's room (rnd_inner, the first 8 bounces); edge ids lo * 20 + hi kept for 20 planes or fewer (old links look the same); each crease's own LED count and length for sparkle and pulse (led_n, led_len); tied crossings counted together; isInside on a star's inner planes; the passage never clamped outward; lamp samples by length; crease textures deleted on dispose. Checks that fail on the committed code and pass after: the Platonic id unit test, the short-crease sparkle and pulse unit test; measured: the reviewer's pixel 4610 to 5151, an old Chase cube link 17.7% of cells off the original viewer before and 0.4% after (0.0 in the void). Cold first picture now 2698 to 3265 ms (firefox, great icosahedron in space the slowest); great icosahedron inside 8.0 ms a frame at 960x960. Gate PASSED, 31 cases, 160.5 s
 
-Failed repairs, by behaviour: none.
+- [x] 2026-12-12 21:40 M5 Reserve repair (review round 2 left finding 1 open as a blocker): rnd_inner now takes the nearest crossing whose line holds a real crease, so a nearer line with no crease no longer hides one. New browser case star-jutting-light (two pixels from the reviewer's replays): fails on the build before the repairs (4610, 5012) and on the round-1 repair (5151, 5339), passes now (5155, 5655). Cold first picture of the great icosahedron in space 2873 to 3207 ms. Gate PASSED, 32 cases, 163.2 s
+
+Failed repairs, by behaviour: light from creases jutting into a star's room (finding 1): one incomplete repair (6b19362, the nearest candidate only), then the reserve repair. A third is not allowed.
 
 Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
 

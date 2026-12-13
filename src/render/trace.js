@@ -134,16 +134,17 @@ void rnd_near2(vec3 q, int f, out int j1, out float d1, out int j2, out float d2
 
 // A star's room has creases that jut into it, and a ray can pass close to one between two
 // walls without ending near it. Of the interior plane crossings on the segment p + d t
-// (0 < t < tEnd), the one nearest a crease of its plane, with that crease (planes fx and jx,
-// its piece and the piece's index in sx), unless it is one of the end wall's own two (f
-// with j1 or j2), which are counted already. False on a convex solid.
+// (0 < t < tEnd), the one nearest a real crease of its plane, with that crease (planes fx
+// and jx, its piece and the piece's index in sx). A candidate line is taken only when the
+// crease table has a piece there, so the nearest line with no crease does not hide a real
+// one behind it; the end wall's own two creases (f with j1 or j2) are counted already and
+// are passed over. False on a convex solid.
 bool rnd_inner(vec3 p, vec3 d, float tEnd, int f, int j1, int j2, out int fx, out int jx, out vec4 sx) {
   fx = 0;
   jx = 0;
   sx = vec4(0.0);
   if (uLayer == 0) return false;
   float best = 0.08;
-  vec3 xb = p;
   bool found = false;
   for (int j = 0; j < PSV_MAX_PLANES; j++) {
     if (j >= uPlaneCount) break;
@@ -159,16 +160,19 @@ bool rnd_inner(vec3 p, vec3 d, float tEnd, int f, int j1, int j2, out int fx, ou
       float c = dot(nj, uPlaneN[m]);
       if (abs(c) > 0.999) continue;
       float dm = abs(uPlaneH[m] - dot(x, uPlaneN[m])) / sqrt(1.0 - c * c);
-      if (dm < best) { best = dm; fx = j; jx = m; xb = x; found = true; }
+      if (dm >= best) continue;
+      if ((j == f && (m == j1 || m == j2)) || (m == f && (j == j1 || j == j2))) continue;
+      vec2 sg;
+      float kk;
+      if (!rnd_piece(x, j, m, 0.01, sg, kk)) continue;
+      best = dm;
+      fx = j;
+      jx = m;
+      sx = vec4(sg, kk, 0.0);
+      found = true;
     }
   }
-  if (!found) return false;
-  if ((fx == f && (jx == j1 || jx == j2)) || (jx == f && (fx == j1 || fx == j2))) return false;
-  vec2 sg;
-  float kk;
-  if (!rnd_piece(xb, fx, jx, 0.01, sg, kk)) return false;
-  sx = vec4(sg, kk, 0.0);
-  return true;
+  return found;
 }
 
 float rnd_avgLight() {
