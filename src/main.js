@@ -98,7 +98,7 @@ function saveStill() {
   renderer.still(settings, lastView, frame).then((blob) => {
     const a = doc.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `platonic-${settings.solid}-${stamp()}.png`;
+    a.download = `polyhedra-${settings.solid}-${stamp()}.png`;
     a.hidden = true;
     doc.body.append(a);
     a.click();

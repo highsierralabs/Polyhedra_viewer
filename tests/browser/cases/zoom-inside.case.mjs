@@ -10,7 +10,12 @@ export const description = 'The cube in the void, spin and speed 0. Outside, the
 const litShare = (r) => { const l = lumas(r); return l.filter((v) => v > 6).length / l.length; };
 
 export async function run(ctx) {
-  const hash = 's=cube&e=void&r=0&v=0';
+  return inAndOut(ctx, 'cube');
+}
+
+/** The case for one solid (star-inside runs it on a star). */
+export async function inAndOut(ctx, solid) {
+  const hash = `s=${solid}&e=void&r=0&v=0`;
   const { page, log } = await ctx.open({ hash, timeoutMs: 90000 });
   const { readCanvas, compareReadings, hookSettings, hookView, settle, wheel } = ctx.lib;
   await go(page, hash);

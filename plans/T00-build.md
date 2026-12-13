@@ -1,7 +1,7 @@
 ---
 id: T00-build
 title: Thirteen mirror lamps
-status: in-progress
+status: done
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
@@ -83,7 +83,7 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 
 - [x] 2026-12-12 20:54 M1 Seed and geometry: seed copied from 6f1531e by git archive (src, scripts, tests, dev; the evidence runner script left out); the prototype's geometry and GLSL carried in; page and file renamed; 13 solids in three families; keys 1-9 and N; the camera enters through a door (the centre of a wall piece) so a star is entered once, through a spike face; the stand reads the pose. npm test: 205 pass, 0 fail. Build 112,682 bytes
 - [x] 2026-12-12 21:00 M2 The trace and everything that reads a solid: crease texture on unit 2 (made again with the programs after a restore); a per-solid frame width and LED width (stars 0.014 and half size: the eye in a star's small central cell stands close to many creases, and at full size the strips washed the inside view out); families in the panel. Looked at: all thirteen in the studio, the four stars inside, the panel at 1280x720 and 412x915. Cold first picture (fresh browser, 960x960): chromium 2069 to 2452 ms, firefox 2274 to 2440, webkit 2263 to 2460, no console error; frame at most 5.8 ms (great dodecahedron and great icosahedron inside) at 960x960
-- [ ] M3 Checks
+- [x] 2026-12-12 21:07 M3 Checks: the seed's 30 browser cases run on the new build unchanged and pass (solids-draw walks all thirteen solids in three engines: each lit, no two alike); new: star-inside (the way in and out of the great stellated dodecahedron, the zoom-inside case run on a star) and the R3 unit test (Platonic Solids Viewer addresses; eight addresses decode the same with the 6f1531e codec and this one, run 21:03). Planted faults (.tmp/faults.mjs, scratch), each caught once: F1 stars drawn as their convex core (solids-draw), F2 an empty crease table (solids-draw), F3 the great dodecahedron on the wrong layer (geometry tests), F4 the way into a star along the gaze, not through a door (camera tests). Not planted: the panel and keys (unit tests cover them), sound and the settings (unchanged from the seed). npm run gate: PASSED, 5 members, 31 cases, 154.1 s
 
 Failed repairs, by behaviour: none.
 
@@ -101,3 +101,5 @@ Polish list (for the closeout; small mode has no polish task): the inside of the
 - 2026-12-12 Wall statistics and doors are sampled on a 0.02 grid in each face plane (37 to 130 ms a solid on this machine, once per solid). Why: exact polygon work for the star pieces is more code for a figure used only for the far average and the doors.
 
 ## 12. Outcomes and retrospective
+
+Thirteen solids, every seed feature kept, in one file of 112,853 bytes. R1: geometry tests (known counts and closed-form edge lengths), solids-draw in three engines, the stills looked at. R2: the seed's cases plus star-inside. R3: the address test, checked against the seed's own codec. R4: the one-file and no-webgl2 cases. Targets: cold first picture 2.0 to 2.5 s in three engines (3.0 allowed), frame at most 5.8 ms at 960x960 (8 allowed). Not verified: a phone's speed and touch, Safari on Apple hardware; the look of the stars is an inspection, not a measure. Left for the closeout: the great icosahedron is the brightest view from inside; the truncated icosahedron at phone size hides its stand's legs.

@@ -89,3 +89,27 @@ test('decode never throws on garbage, and gives defaults for what it cannot read
   assert.equal(decode('z=99').dist, 8, 'a finite number out of range is clamped');
   assert.equal(decode('i=2').inside, 0);
 });
+
+// R3 (Polyhedra Viewer): an address written by Platonic Solids Viewer v1.1.0 opens here with
+// the same look. The first address is one that build's link-roundtrip case wrote; the others
+// name each of its five solids. The values are what that build's decode gave for them.
+test('R3: Platonic Solids Viewer addresses decode to the same settings here', () => {
+  const full = decode('#s=cube&l=dots&c=ember&v=0&e=void&y=0.892&x=0.133&z=4.322&r=0');
+  assert.deepEqual(
+    { solid: full.solid, style: full.style, palette: full.palette, speed: full.speed, scene: full.scene, yaw: full.yaw, pitch: full.pitch, dist: full.dist, spin: full.spin },
+    { solid: 'cube', style: 'dots', palette: 'ember', speed: 0, scene: 'void', yaw: 0.892, pitch: 0.133, dist: 4.322, spin: 0 },
+  );
+  for (const id of ['tetra', 'cube', 'octa', 'dodeca', 'icosa']) {
+    const s = decode(`#s=${id}&i=1&o=1&a=1&u=0`);
+    assert.equal(s.solid, id);
+    assert.equal(s.inside, 1);
+    assert.equal(s.turn, 1);
+    assert.equal(s.show, 1);
+    assert.equal(s.ui, 0);
+  }
+  // and the new solids travel the same way
+  for (const id of ['cubocta', 'icosid', 'trunci', 'rhombc', 'ssd', 'gd', 'gsd', 'gi']) {
+    assert.equal(decode(encode({ ...DEFAULTS, solid: id })).solid, id);
+    assert.equal(decode(`#s=${id}`).solid, id);
+  }
+});
