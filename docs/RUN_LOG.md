@@ -74,6 +74,9 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:00, T00 M2 committed (stars fitted, all thirteen looked at), 31 active minutes
 - 21:07, T00 M3 committed, T00 done; gate PASSED in 154 s; 38 active minutes
 - 21:09, review round 1 sent to Codex Astra, 40 active minutes
+- 21:15, review round 1 returned (15 findings), 46 active minutes
+- 21:29, repairs batch gated (PASSED, 160.5 s), 60 active minutes
+- 21:31, confirmation round 2 sent, 62 active minutes
 
 **Waits on the operator.**
 
@@ -93,7 +96,8 @@ None so far.
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
-| 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09 | the product at 2ec7749 | Codex, `codex exec -s read-only` | | | | |
+| 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09; output file 21:15 | the product at 2ec7749 | Codex, `codex exec -s read-only` | gpt-6.2-astra (header of the output) | 15: 4 marked BLOCKS, 11 LESS; 2 of them in checks | 15 of 15; blockers: 4 (R1 light from creases jutting into a star's room, R3 edge ids, R2 sparkle and pulse on short creases) | 6b19362: 4 blockers and 5 more fixed; 6 written down as limits (triage-1.md in the review folder) |
+| 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:31 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | | | | |
 
 ## Decisions made for the operator
 
