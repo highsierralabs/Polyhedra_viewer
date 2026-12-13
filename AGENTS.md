@@ -12,26 +12,22 @@ re-run here; `[I]` inferred; `[M]` from memory.
 
 ## Start here
 
-Commands, from the build folder. These exist now `[O]`:
+Commands, from the build folder. Each was run here on 2026-12-12 `[O]`:
 
 ```
 npm ci                                   # install the two pinned dev dependencies
 node scripts/plans-check.mjs --unowned   # every plan parses; every file has exactly one owner
-```
-
-T00 brings these over from Platonic Solids Viewer `[N]`, to be run and corrected here:
-
-```
-npm run build                            # src/main.js -> dist/polyhedra-viewer.html; prints its bytes
-npm test                                 # node --test over tests/unit
-npm run verify                           # the browser cases on dist/ in three engines; needs a build first
+npm run build                            # src/main.js -> dist/polyhedra-viewer.html; prints its bytes (112,853)
+npm test                                 # node --test over tests/unit (206 tests, about 3 s)
+npm run verify                           # the 21 browser cases (31 runs) on dist/ in three engines; about 150 s
 node scripts/verify.mjs --engine chromium --only <case id>   # one engine, one case
 node scripts/shot.mjs --file <html> --out <png> [--size 412x915] [--engine firefox] [--hash "s=gsd&i=1&r=0&v=0"]
-npm run gate                             # plans-check, imports, unit tests, build, verify; prints each member's time
+npm run gate                             # plans-check, imports, unit tests, build, verify; prints each member's time (154 s)
 npm run release:copy                     # dist file -> docs/release/
 npm run release:check                    # the release file is the built file
 ```
 
+- **The geometry:** `solidData(id)` (planes, offsets, layer, creases, corners, pose, frame and LED width) and `solidWalls(id)` (wall area, density, frame share, doors) in `src/core/solids.js`. The camera enters through a door (`doorToward`, `passageEye` in `src/camera/index.js`).
 - **Who edits this file:** the orchestrator.
 - **Source of truth, highest first:** the operator's instruction in the session;
   `architecture.md` for the design and `src/contracts.js` for interfaces (if the two
