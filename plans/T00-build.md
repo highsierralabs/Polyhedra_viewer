@@ -82,12 +82,17 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 ## 8. Progress
 
 - [x] 2026-12-12 20:54 M1 Seed and geometry: seed copied from 6f1531e by git archive (src, scripts, tests, dev; the evidence runner script left out); the prototype's geometry and GLSL carried in; page and file renamed; 13 solids in three families; keys 1-9 and N; the camera enters through a door (the centre of a wall piece) so a star is entered once, through a spike face; the stand reads the pose. npm test: 205 pass, 0 fail. Build 112,682 bytes
-- [ ] M2 The trace and everything that reads a solid
+- [x] 2026-12-12 21:00 M2 The trace and everything that reads a solid: crease texture on unit 2 (made again with the programs after a restore); a per-solid frame width and LED width (stars 0.014 and half size: the eye in a star's small central cell stands close to many creases, and at full size the strips washed the inside view out); families in the panel. Looked at: all thirteen in the studio, the four stars inside, the panel at 1280x720 and 412x915. Cold first picture (fresh browser, 960x960): chromium 2069 to 2452 ms, firefox 2274 to 2440, webkit 2263 to 2460, no console error; frame at most 5.8 ms (great dodecahedron and great icosahedron inside) at 960x960
 - [ ] M3 Checks
 
 Failed repairs, by behaviour: none.
 
+Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
+
 ## 9. Surprises and discoveries
+
+- Inside a star the eye stands in its central cell, whose inradius is 0.19 to 0.45 of the circumradius, so creases come close; LEDs sized for the convex solids filled the view with white. Half-size LEDs and a thinner frame on stars fixed it (stills in .tmp/shots, scratch).
+- The two Platonic solids that stand on a vertex have a face normal straight down too; so do the stars (a spike lies on a face's axis). The stand reads the pose, not the normal.
 
 ## 10. Decision log
 

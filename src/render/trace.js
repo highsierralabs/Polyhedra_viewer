@@ -59,9 +59,10 @@ uniform float uRndEnc;
 uniform int uRndDebug;
 out vec4 rnd_out;
 
-const float RND_FRAME = 0.034;
-const float RND_STRIP = 0.017;
-const float RND_DOT = 0.0145;
+uniform float uRndFrame;
+uniform float uRndScale;
+#define RND_STRIP (0.017 * uRndScale)
+#define RND_DOT (0.0145 * uRndScale)
 const float RND_AA = 0.75;
 const vec3 RND_FRAME_COL = vec3(0.0035, 0.0035, 0.005);
 const vec3 RND_TINT = vec3(0.975, 0.985, 1.0);
@@ -69,13 +70,13 @@ const vec3 RND_TINT = vec3(0.975, 0.985, 1.0);
 // across the line); the far average is this times uRndDensity
 const float RND_STRIP_CORE = 2.0;
 const float RND_STRIP_HALO = 0.05;
-const float RND_STRIP_HW = 0.035;
+#define RND_STRIP_HW (0.035 * uRndScale)
 // how far the brightest strips of the first wall go toward white (their colour stays in
 // the glow round them, and in every reflection deeper in)
 const float RND_HOT = 0.7;
 const float RND_DOT_CORE = 3.6;
 const float RND_DOT_GLOW = 0.26;
-const float RND_DOT_GW = 0.026;
+#define RND_DOT_GW (0.026 * uRndScale)
 
 float rnd_aaLen(float len) {
   return (uRndDebug & 1) != 0 ? min(len, 3.4) : len;
@@ -302,7 +303,7 @@ void main() {
         vec4 segs;
         vec2 ks;
         rnd_near2(q, fg, j1, d1, j2, d2, segs, ks);
-        float fm = 1.0 - smoothstep(RND_FRAME - aa, RND_FRAME + aa, d1);
+        float fm = 1.0 - smoothstep(uRndFrame - aa, uRndFrame + aa, d1);
         vec3 frame = RND_FRAME_COL + 0.12 * env;
         if (fm > 0.999) col += pre * frame;
         else {
@@ -353,7 +354,7 @@ void main() {
         lit = mix(lit, vec3(mx), RND_HOT * smoothstep(0.4, 1.6, mx));
       }
       acc += thr * mix(lit, avg, g);
-      float fm = 1.0 - smoothstep(RND_FRAME - aa, RND_FRAME + aa, d1);
+      float fm = 1.0 - smoothstep(uRndFrame - aa, uRndFrame + aa, d1);
       fm = mix(fm, uRndFrameShare, g);
       acc += thr * fm * RND_FRAME_COL;
       thr *= 1.0 - fm;

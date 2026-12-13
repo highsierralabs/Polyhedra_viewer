@@ -224,7 +224,7 @@ function build(id) {
   const bottom = Math.min(...vertices.map((v) => v[1]));
   const inradius = Math.min(...offsets);
   return {
-    id, normals, offsets, layer, inradius, edge, vertices, hull, creases, edges, pose: POSE[id] === 'vertex' ? 'vertex' : 'face',
+    id, normals, offsets, layer, inradius, edge, vertices, hull, creases, edges, pose: POSE[id] === 'vertex' ? 'vertex' : 'face', frame: layer > 0 ? STAR_FRAME : FRAME_BAND, ledScale: layer > 0 ? STAR_LED : 1,
     edgeFaces: creases.map((c) => [c.lo, c.hi]),
     edgeIds: creases.map((c) => c.id),
     bottom,
@@ -267,7 +267,7 @@ export function creaseTexture(data, max) {
  *               on a star), n its plane's normal, f the plane's index, r the distance from c to
  *               the piece's nearest crease. The camera passes through a door's centre.
  */
-export function solidWalls(id, band = FRAME_BAND, step = 0.02) {
+export function solidWalls(id, band = solidData(id).frame, step = 0.02) {
   const key = `${id}|${band}|${step}`;
   if (wallCache.has(key)) return wallCache.get(key);
   const data = solidData(id);
@@ -323,5 +323,9 @@ export function solidWalls(id, band = FRAME_BAND, step = 0.02) {
   return w;
 }
 const wallCache = new Map();
-/** The frame band's half width, in units of the circumradius (RND_FRAME in the trace). */
+/** The frame band's half width on a convex solid, in units of the circumradius (uRndFrame in the trace). */
 export const FRAME_BAND = 0.034;
+/** The frame band's half width on a star, whose wall pieces are smaller. */
+export const STAR_FRAME = 0.014;
+/** The LEDs' width on a star, against a convex solid's. */
+export const STAR_LED = 0.5;

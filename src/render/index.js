@@ -50,7 +50,6 @@ import { COMPOSITE_SOURCE, DOWN_SOURCE, UP_SOURCE } from './post.js';
 import { SCALES, bandShare, depthToTrace, faceStats, scaleState, stepScale, targetSize } from './params.js';
 import { TRACE_GLSL } from './trace.js';
 
-const FRAME_BAND = 0.034; // RND_FRAME in trace.js
 const BLOOM = { thresh: 0.12, spread: 0.85, strength: 0.8, exposure: 1.0, maxLevels: 6 };
 
 const solidCache = new Map();
@@ -58,8 +57,8 @@ function solidExtras(id) {
   let x = solidCache.get(id);
   if (!x) {
     const data = solidData(id);
-    const w = solidWalls(id, FRAME_BAND);
-    x = { density: w.density, frameShare: w.frameShare, tex: creaseTexture(data, MAX_PLANES) };
+    const w = solidWalls(id, data.frame);
+    x = { density: w.density, frameShare: w.frameShare, frame: data.frame, scale: data.ledScale, tex: creaseTexture(data, MAX_PLANES) };
     solidCache.set(id, x);
   }
   return x;
@@ -304,6 +303,8 @@ export function createRenderer(canvas, { scenes, leds, floatTargets: allowFloat 
         uRndBounces: trace.bounces,
         uRndBright: settings.bright,
         uRndCrease: 2,
+        uRndFrame: extra.frame,
+        uRndScale: extra.scale,
         uRndDensity: extra.density,
         uRndFrameShare: extra.frameShare,
         uRndEnc: enc,
