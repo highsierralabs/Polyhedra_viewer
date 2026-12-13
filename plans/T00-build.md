@@ -1,7 +1,7 @@
 ---
 id: T00-build
 title: Thirteen mirror lamps
-status: done
+status: blocked
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
@@ -90,6 +90,8 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 - [x] 2026-12-12 21:40 M5 Reserve repair (review round 2 left finding 1 open as a blocker): rnd_inner now takes the nearest crossing whose line holds a real crease, so a nearer line with no crease no longer hides one. New browser case star-jutting-light (two pixels from the reviewer's replays): fails on the build before the repairs (4610, 5012) and on the round-1 repair (5151, 5339), passes now (5155, 5655). Cold first picture of the great icosahedron in space 2873 to 3207 ms. Gate PASSED, 32 cases, 163.2 s
 
 Failed repairs, by behaviour: light from creases jutting into a star's room (finding 1): one incomplete repair (6b19362, the nearest candidate only), then the reserve repair. A third is not allowed.
+
+2026-12-12 21:50 blocked: review round 3 (the reserve) found finding 1 still open (a segment passing two jutting creases keeps one). The count is used up and a third repair is not allowed; DC-01 in docs/RUN_LOG.md is with the operator.
 
 Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
 

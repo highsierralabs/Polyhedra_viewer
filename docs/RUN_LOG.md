@@ -80,6 +80,8 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:34, round 2 returned: finding 1 still open; the reserve used (agreed in A7)
 - 21:40, reserve repair gated (PASSED, 32 cases, 163.2 s), 71 active minutes
 - 21:41, reserve confirmation (round 3 of 3) sent, 72 active minutes
+- 21:46, round 3 returned: finding 1 still open; count and reserve used up
+- 21:50, DC-01 measured and written, 81 active minutes
 
 **Waits on the operator.**
 
@@ -92,8 +94,20 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
+| DC-01 | 2026-12-12 21:50 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | asked | |
 
-None so far.
+### DC-01
+
+**Agreed item.** A2: R1 as worded, "the true mirror images of the LEDs in that solid's own walls repeating into depth".
+
+**Evidence.** Review round 1 found that inside a star a ray passing a crease that juts into the room, between two walls, never sampled that crease (finding 1). Repair 1 (6b19362) added the nearest such crease; round 2 found it gave up when the nearest line held no crease. The reserve repair (daed894) takes the nearest real crease; round 3 found a segment that passes two (great icosahedron inside, pixel 193,475, planes 4 and 19 then 3 and 18). A scratch build that also samples the second-nearest crease, compared with the product at 1280x720 (8x8 cells, mean of r+g+b, 0 to 765): great icosahedron inside 0.8% of cells differ by more than 8, largest 26; great stellated dodecahedron inside 1.0%, largest 32; small stellated dodecahedron inside 0.06%, largest 13; great icosahedron in the studio 2.5%, largest 122; great stellated dodecahedron in the studio 1.0%, largest 90. The convex solids are not affected (the search runs only on stars). Two repairs of this behaviour have failed, and the agreed count with its reserve is used up, so a third is not the run's to make.
+
+**Options.**
+1. Accept it as a limit (recommended): R1's reading gains "inside a star, a reflected segment that passes more than one crease jutting into the room shows the light of the nearest"; the run closes complete with this limit, releases daed894 as v1.0.0 and pushes it. Cost: none further; the stars lose a little light on up to 2.5% of the picture in the worst view measured.
+2. A continuation with a new count: one more repair (the two or three nearest jutting creases on each segment, as the scratch build does, through the one led_color call) and one Codex confirmation. Cost: about 30 more minutes, more frame time on the stars (not measured yet) and compile time, and no promise that a confirmation finds nothing more (a segment can pass three).
+3. Stop: no release and no tag; the build stays at daed894 on the private remote.
+
+**Blocked meanwhile.** The release tag and its push. Not blocked: the README, the build page, the stills and the release file, which are the same under options 1 and 3 and are written while the question waits.
 
 ## Reviews
 
@@ -101,7 +115,7 @@ None so far.
 |---|---|---|---|---|---|---|---|
 | 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09; output file 21:15 | the product at 2ec7749 | Codex, `codex exec -s read-only` | gpt-6.2-astra (header of the output) | 15: 4 marked BLOCKS, 11 LESS; 2 of them in checks | 15 of 15; blockers: 4 (R1 light from creases jutting into a star's room, R3 edge ids, R2 sparkle and pulse on short creases) | 6b19362: 4 blockers and 5 more fixed; 6 written down as limits (triage-1.md in the review folder) |
 | 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:31; output file 21:34 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 9 checked: 6 fixed, finding 1 not fixed (BLOCKS R1), 5 and 12 partly; 3 side effects, LESS | finding 1 confirmed open (a repair that was incomplete); the rest LESS, written down as limits (triage-2.md) | daed894 (the reserve repair) |
-| 3 of 3 (the reserve: confirmation of the one repair to finding 1; given that change alone) | sent 21:41 | 7676667..daed894 | Codex, `codex exec -s read-only` | | | | |
+| 3 of 3 (the reserve: confirmation of the one repair to finding 1; given that change alone) | sent 21:41; output file 21:40 by its time stamp, read 21:46 | 7676667..daed894 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 2: finding 1 still open, BLOCKS R1 (a segment can pass two jutting creases; one is kept); the new case can fail if the renderer steps its scale down, LESS | finding 1 confirmed by a diagnostic build (below); the case finding confirmed by reading | not repaired: the count and the reserve are used up, and two repairs of this behaviour have failed; DC-01 |
 
 ## Decisions made for the operator
 
