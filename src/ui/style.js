@@ -38,7 +38,15 @@ html.psv-nocursor,html.psv-nocursor *{cursor:none!important}
 #psv-ui .psv-label{color:#c0c2d2}
 #psv-ui .psv-val{color:#e8f9ff;font-variant-numeric:tabular-nums}
 #psv-ui .psv-chips{display:flex;flex-wrap:wrap;gap:5px}
-#psv-ui .psv-fam{flex-basis:100%;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:3px 0 0}
+#psv-ui .psv-fam{flex-basis:100%;display:flex;align-items:center;gap:7px;margin:3px 0 0}
+#psv-ui .psv-fam-name{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+#psv-ui .psv-qm{position:relative;flex:none;width:18px;height:18px;padding:0;border-radius:50%;font-size:11px;font-weight:600;line-height:16px;text-align:center;color:#a4a7bf;background:rgba(255,255,255,.03)}
+#psv-ui .psv-qm::after{content:'';position:absolute;inset:-7px}
+#psv-ui .psv-help.psv-info{left:auto;top:calc(${SAFE_T} + 42px);right:calc(${SAFE_R} + 306px);transform:none;width:min(400px,calc(100% - 336px));max-height:calc(100% - ${SAFE_T} - ${SAFE_B} - 42px)}
+#psv-ui .psv-info .psv-note{margin:0 0 8px;color:#c4c6d6}
+#psv-ui .psv-members{margin:6px 0 0;padding:0;list-style:none}
+#psv-ui .psv-members li{margin:0 0 5px;color:#b0b2c4}
+#psv-ui .psv-members b{font-weight:600;color:#e4e5ee}
 #psv-ui .psv-chip{padding:5px 9px;background:rgba(255,255,255,.03)}
 #psv-ui .psv-select{position:relative;display:block}
 #psv-ui .psv-select select{-webkit-appearance:none;appearance:none;width:100%;padding:6px 26px 6px 9px;color:#e4e5ee;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);border-radius:7px;cursor:pointer}
@@ -75,6 +83,7 @@ html.psv-nocursor,html.psv-nocursor *{cursor:none!important}
 @media (max-width:600px){
 #psv-ui .psv-panel{top:auto;left:${SAFE_L};right:${SAFE_R};bottom:${SAFE_B};width:auto;max-height:30vh;padding:0 12px 10px}
 #psv-ui .psv-title{font-size:11px;letter-spacing:.06em}
+#psv-ui .psv-help.psv-info{left:${SAFE_L};right:${SAFE_R};width:auto;max-height:calc(70vh - ${SAFE_T} - ${SAFE_B} - 52px)}
 }
 @media (max-width:479px){#psv-ui .psv-title{display:none}}
 @media (hover:none) and (pointer:coarse){#psv-ui .psv-keysec{display:none}}

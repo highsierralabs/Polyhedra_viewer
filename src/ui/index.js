@@ -22,9 +22,13 @@
 //          #psv-panel (the panel; hidden when folded), #psv-c-<key> for each control (a
 //          list's chips are #psv-c-<key>-<id> inside the group #psv-c-<key>), #psv-a-still,
 //          #psv-a-link, #psv-mic-status, #psv-help (the help card), #psv-help-close,
-//          #psv-notice. root carries data-psv-ui="shown" or "hidden".
+//          #psv-i-<family> (the (?) beside a family's name in the Solid list), #psv-info
+//          (that family's card, #psv-info-title, #psv-info-close), #psv-notice. root
+//          carries data-psv-ui="shown" or "hidden". The help card and a family card share
+//          the middle of the screen: opening one closes the other.
 
 import { FAMILIES, IDS, SCHEMA } from '../contracts.js';
+import { ABOUT } from './about.js';
 import { formatValue, hiddenNotice, MIC_NOTICE, micText, sliderStep } from './format.js';
 import { keepsNavKey, keyAction, ownsKeys, SHORTCUTS } from './keys.js';
 import { CSS } from './style.js';
@@ -80,6 +84,9 @@ export function createUI(root, store, actions) {
   let folded = !((win.innerWidth || 0) >= WIDE && (win.innerHeight || 0) >= TALL);
   let helpOpen = false;
   let helpReturn = null;
+  let infoFam = null;
+  let infoReturn = null;
+  const infoButtons = [];
   let mic = 'off';
   let full = false;
   let shown = store.get().ui === 1;
@@ -108,7 +115,16 @@ export function createUI(root, store, actions) {
       if (item.family && item.family !== family) {
         family = item.family;
         const f = FAMILIES.find((x) => x.id === family);
-        group.append(el('span', { class: 'psv-fam' }, f ? f.name : family));
+        const label = el('span', { class: 'psv-fam' }, el('span', { class: 'psv-fam-name' }, f ? f.name : family));
+        const about = ABOUT[family];
+        if (about) {
+          const fam = family;
+          const q = el('button', { type: 'button', id: `psv-i-${fam}`, class: 'psv-btn psv-qm', 'aria-label': `About ${about.title}`, 'aria-controls': 'psv-info', 'aria-expanded': 'false', title: `About ${about.title}` }, '?');
+          on(q, 'click', () => openInfo(infoFam === fam ? null : fam));
+          infoButtons.push([fam, q]);
+          label.append(q);
+        }
+        group.append(label);
       }
       const b = el('button', { type: 'button', id: `psv-c-${key}-${item.id}`, class: 'psv-btn psv-chip', 'aria-pressed': 'false' }, item.name);
       on(b, 'click', () => set({ [key]: item.id }));
@@ -248,10 +264,30 @@ export function createUI(root, store, actions) {
     el('div', { class: 'psv-keysec' }, el('h3', { class: 'psv-h' }, 'Keys'), keyList),
     el('p', { class: 'psv-note' }, 'Sound mode uses the microphone only to drive the LEDs: nothing is recorded, stored or sent.'));
 
+  // ---- a family's card, filled when it opens ----
+  const infoClose = el('button', { type: 'button', id: 'psv-info-close', class: 'psv-btn', 'aria-label': 'Close' }, 'Close');
+  const infoTitle = el('h2', { id: 'psv-info-title' });
+  const infoBody = el('div', { class: 'psv-info-body' });
+  const info = el('div', { id: 'psv-info', class: 'psv-help psv-info', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'psv-info-title' },
+    el('div', { class: 'psv-help-top' }, infoTitle, infoClose), infoBody);
+  function fillInfo(fam) {
+    const a = ABOUT[fam];
+    infoTitle.textContent = a.title;
+    infoBody.replaceChildren();
+    for (const p of a.text) infoBody.append(el('p', { class: 'psv-note' }, p));
+    infoBody.append(el('h3', { class: 'psv-h' }, 'In this viewer'));
+    const list = el('ul', { class: 'psv-members' });
+    for (const item of SCHEMA.solid.list) {
+      const m = a.members[item.id];
+      if (m) list.append(el('li', {}, el('b', {}, item.name), ` — ${m.faces}${m.note ? `, ${m.note}` : ''}.`));
+    }
+    infoBody.append(list);
+  }
+
   // ---- the notice ----
   const note = el('div', { id: 'psv-notice', class: 'psv-notice', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
-  root.append(style, title, bar, panel, help, note);
+  root.append(style, title, bar, panel, help, info, note);
 
   // ---- state into the DOM ----
   function canvas() {
@@ -262,6 +298,8 @@ export function createUI(root, store, actions) {
     title.hidden = !shown;
     panel.hidden = !shown || folded;
     help.hidden = !shown || !helpOpen;
+    info.hidden = !shown || !infoFam;
+    for (const [fam, q] of infoButtons) q.setAttribute('aria-expanded', String(shown && infoFam === fam));
     bPanel.setAttribute('aria-expanded', String(!folded));
     bHelp.setAttribute('aria-expanded', String(helpOpen));
     root.setAttribute('data-psv-ui', shown ? 'shown' : 'hidden');
@@ -331,6 +369,7 @@ export function createUI(root, store, actions) {
     shown = next;
     if (!shown) {
       helpOpen = false;
+      infoFam = null;
       // Focus leaves with the controls: give it to the picture, which takes the view's keys.
       // (WebKit does not focus a clicked button, so the body counts as "nowhere" too.)
       const a = doc.activeElement;
@@ -346,6 +385,7 @@ export function createUI(root, store, actions) {
   function openHelp(open) {
     if (open === helpOpen) return;
     helpOpen = open;
+    if (open) infoFam = null;
     layout();
     if (open) {
       helpReturn = doc.activeElement;
@@ -353,6 +393,27 @@ export function createUI(root, store, actions) {
     } else if (help.contains(doc.activeElement) || doc.activeElement === doc.body) {
       const back = helpReturn && helpReturn.isConnected && helpReturn !== doc.body ? helpReturn : bHelp;
       back.focus({ preventScroll: true });
+    }
+  }
+
+  /** Opens the card of family fam, or closes the card with null. Focus goes to its Close
+   * button, and back to the (?) that opened it when it closes. */
+  function openInfo(fam) {
+    if (fam === infoFam) return;
+    const was = infoFam;
+    if (fam) {
+      if (!was) infoReturn = doc.activeElement;
+      fillInfo(fam);
+      helpOpen = false;
+    }
+    infoFam = fam;
+    layout();
+    if (fam) {
+      infoClose.focus({ preventScroll: true });
+    } else if (info.contains(doc.activeElement) || doc.activeElement === doc.body) {
+      const own = infoButtons.find(([f]) => f === was);
+      const back = infoReturn && infoReturn.isConnected && infoReturn !== doc.body ? infoReturn : own && own[1];
+      if (back) back.focus({ preventScroll: true });
     }
   }
 
@@ -365,6 +426,7 @@ export function createUI(root, store, actions) {
   on(bHide, 'click', () => set({ ui: 0 }));
   on(bHelp, 'click', () => openHelp(!helpOpen));
   on(helpClose, 'click', () => openHelp(false));
+  on(infoClose, 'click', () => openInfo(null));
   // A focused slider or list box keeps its arrow keys: they must not also turn the view.
   on(root, 'keydown', (e) => { if (keepsNavKey(e.target, e.key)) e.stopPropagation(); });
   on(doc, 'keydown', (e) => {
@@ -374,6 +436,7 @@ export function createUI(root, store, actions) {
     if (!a) return;
     if (a.ui === 'escape') {
       if (helpOpen && shown) openHelp(false);
+      else if (infoFam && shown) openInfo(null);
       else if (!shown) set({ ui: 1 });
       else return;
     } else if (a.ui === 'help') {
@@ -419,7 +482,7 @@ export function createUI(root, store, actions) {
       win.clearTimeout(clearTimer);
       win.clearTimeout(cursorTimer);
       html.classList.remove('psv-nocursor');
-      for (const e of [style, title, bar, panel, help, note]) e.remove();
+      for (const e of [style, title, bar, panel, help, info, note]) e.remove();
       root.removeAttribute('data-psv-ui');
     },
   };

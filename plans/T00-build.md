@@ -5,7 +5,7 @@ status: done
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # T00: Thirteen mirror lamps
@@ -95,6 +95,8 @@ Failed repairs, by behaviour: light from creases jutting into a star's room (fin
 
 2026-12-12 23:52 done: DC-01 approved by the operator ("Accept as a limit (Rec.)"); the remaining gap is an R1 reading (architecture.md, D-08). No product change.
 
+- [x] 2026-12-13 M6 Family cards (operator request after the release): a (?) beside each family name in the Solid list (#psv-i-<family>) opens that family's card (#psv-info): what the family is, a line of history, and each of its solids here with its faces. Words in src/ui/about.js; the card sits left of the panel on a wide view and above it below 600 px, so the panel stays usable; it closes by its button, a second press of its (?), Escape, the help card or hiding the controls, and focus returns to its (?). Checks: unit test about.test.mjs (every family has a card listing its own solids in order; the face counts add up to the planes of solidData); browser case family-info in three engines. First run failed in Firefox and WebKit at 640x360: the card, centered like the help card, covered the next (?); moved beside the panel (and its rule given the specificity to beat the help card's). Looked at: the panel and the three cards at 1280x720, two cards at 412x915 (Chromium). npm test 211 pass. Build 120,762 bytes. Gate PASSED, 35 cases, 173.6 s
+
 Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
 
 ## 9. Surprises and discoveries
@@ -103,6 +105,8 @@ Polish list (for the closeout; small mode has no polish task): the inside of the
 - The two Platonic solids that stand on a vertex have a face normal straight down too; so do the stars (a spike lies on a face's axis). The stand reads the pose, not the normal.
 
 ## 10. Decision log
+
+- 2026-12-13 The family words live in src/ui/about.js, not in the contract's FAMILIES. Why: they are the panel's text, and the contract changes only by a change request. The help card keeps its seed position in the middle: at 640 px it covers the panel, as it did in the seed; the family-info case presses the (?) from the page for the one step that opens a card over it.
 
 - 2026-12-12 The light of creases that jut into a star's room is searched for on the first 8 bounces only. Why: on every bounce the great icosahedron took 9.9 ms a frame inside at 960x960; on 8, 8.0 ms, with the reviewer's pixel still repaired (5151 against 5152).
 - 2026-12-12 Cold first picture target moved from 3.0 s to 3.5 s. Why: the repaired trace measured 2.7 to 3.3 s in the three engines; the extra half second is the price of the stars' missing light (finding 1 of review round 1), and no commitment rests on the figure.
