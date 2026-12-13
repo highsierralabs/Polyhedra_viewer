@@ -1,7 +1,7 @@
 ---
 id: T01-release
 title: Release
-status: in-progress
+status: done
 depends_on: [T00]
 owns: [README.md, docs/BUILD.md, docs/screenshots/**, docs/release/**, THIRD-PARTY-NOTICES.md, plans/T01-release.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer/README.md, ../Platonic_solids_viewer/docs/BUILD.md]
@@ -37,8 +37,10 @@ page and notices; every link and picture path resolves.
 
 ## 8. Progress
 
-- [ ] M1
+- [x] 2026-12-12 M1 the release file (116,138 bytes, release:check passes), six stills from it looked at (lead, four in the grid, the controls; no moving picture in small mode), README, build page, notices with the seed's MIT notice and no licence chosen. Links and picture paths checked (below).
 
 ## 10. Decision log
 
 ## 12. Outcomes and retrospective
+
+Done. The README is a showcase in Platonic Solids Viewer's form; its keys and gestures were read from src/ui/keys.js and src/input/gestures.js. The build cost sections were written by the orchestrator at the closeout. Not verified: how the README renders on GitHub (only its paths were checked).

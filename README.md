@@ -91,6 +91,8 @@ link never switches the microphone on.
 
 - It needs WebGL2, which every current browser has. Without it the page says so.
 - The first picture takes two to three seconds while the page prepares its shaders.
+- Inside a star, a ray that passes several jutting edges shows the nearest one's light only,
+  so a small part of some star views is a little dimmer than a full trace would be.
 - The stars and the 32-face Archimedean solids take more work per pixel than the Platonic
   solids; on a slower device the viewer lowers its resolution to keep moving.
 - It was built and checked on a desktop with a discrete GPU in Chromium, Firefox and WebKit.
@@ -116,4 +118,12 @@ Viewer, whose MIT notice is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Build cost
 
-Filled in at the closeout.
+| | |
+|---|---|
+| Time | 3 h 24 min from the brief to the release notes, 74 minutes of it active |
+| The operator's part | Four opening questions, the design approval, one design change |
+| Agents | Claude Opus 5.5 orchestrating and building, no subagents; Codex `gpt-6.2-astra` reviewing, three passes |
+| Output | 223,900 output tokens in 204 API responses |
+| Metered cost | $26.65 at API prices: an estimate of the work's size on a subscription, not a bill |
+
+The detail is in [docs/BUILD.md](docs/BUILD.md#build-cost).

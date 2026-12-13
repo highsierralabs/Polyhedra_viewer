@@ -87,7 +87,8 @@ at before they went in.
 **Reviewed.** Codex, model `gpt-6.2-astra` as its own output reported, in three passes: one
 review of the product (15 findings, 4 of them blockers), one confirmation of the repairs, and
 the agreed reserve, a confirmation of one more repair to the one blocker the first
-confirmation left open. The blockers were: light from creases that jut into a star's room
+confirmation left open. That last pass found the blocker narrowed but still open (a ray
+passing two jutting edges); the operator accepted it as a limit (above). The blockers were: light from creases that jut into a star's room
 went missing on some reflections; old links showed different colours on edge-dependent
 presets; and two presets, Sparkle and Pulse, did nothing on the great icosahedron's short
 creases. All were fixed, each with a check that fails on the code before the fix. No
@@ -95,6 +96,14 @@ stranger's-eyes pass was run (the controls are Platonic Solids Viewer's, which h
 
 ## Known limits
 
+- **Inside a star, a ray that passes more than one edge jutting into the room shows the light
+  of the nearest only.** Measured: up to 2.5% of the picture a little dimmer than a full trace
+  in the worst view (great icosahedron in the studio), 0.06 to 1% inside the stars; the
+  convex solids are not affected. Accepted by the operator as a limit (DC-01 in the run log)
+  after two repairs had each covered one more case.
+- **The case star-jutting-light probes two pixels of a fixed picture** and asks for trace
+  scale 1: if the renderer lowered its resolution on a slow machine the case would fail on a
+  correct picture, and any change to the look moves its numbers.
 - **Choosing a large solid for the first time pauses for a moment**: its walls are sampled
   once, which took 37 to 130 ms on the build machine (more on a phone).
 - **The first picture takes about three seconds** while the shaders compile, a second more
@@ -117,4 +126,45 @@ stranger's-eyes pass was run (the controls are Platonic Solids Viewer's, which h
 
 ## Build cost
 
-Filled in at the closeout.
+Figures as of 2026-12-12 23:53 (Pacific), when this section was written: the last gate run,
+the release tag and the push came after and are not in them.
+
+| | |
+|---|---|
+| Started | 2026-12-12 20:29, the brief |
+| Elapsed | 3 h 24 min from the brief to this section |
+| Active time | 74 minutes by the run log (the clock less 129 minutes waiting on the operator), against a ceiling of 240 |
+| The operator's part | Four opening questions, answered in about a minute; the design approval, under a minute; one design change (DC-01), which waited 129 minutes |
+| Models | Claude Opus 5.5 (`claude-opus-5-5`): orchestrated, designed, built and checked; no subagents. Review by Codex `gpt-6.2-astra`, three passes |
+| API responses | 204 |
+| Output tokens | 223,900 |
+| Input tokens | 420 uncached, 1,032,972 written to cache, 70,198,064 read from cache |
+| Metered cost | $26.65, read from Claude Code's usage log for the session |
+| What the meter covers | The main session; with no subagents in this run, all of Claude's work |
+| Weekly meter | 21% at the start (the session's usage log; the statusline cache said 14%, stale), 22% at this writing |
+
+**By stage**, from the run log's progress lines, by the clock:
+
+| Stage | Minutes | What it covers |
+|---|---:|---|
+| Opening set and design | 19 | the questions, the repository, the prototype of all thirteen solids, the design, to the approval |
+| The build | 20 | T00: the seed, the geometry, the stars fitted and looked at, the checks and the planted faults |
+| Review rounds and repairs | 35 | three Codex passes, two batches of repairs, the measurement for DC-01; the README, stills and build page were written in the waits |
+| Release and closeout | about 5 | after the operator's answer |
+
+**By agent**, from Claude Code's own transcript, each API response counted once:
+
+| Agent | Model | API responses | Input (uncached) | Output | Cache writes | Cache reads | First to last response |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Main session | `claude-opus-5-5` | 204 | 420 | 223,900 | 1,032,972 | 70,198,064 | 204 min |
+
+**How to read these.**
+
+- The dollar figure is what Claude Code metered at API prices. On a subscription it is an
+  estimate of the work's size, not a bill.
+- The weekly meter is the account's, so a change in it is an upper bound if other sessions
+  ran in the same hours.
+- Not counted: the reviewer's own usage (Codex, another service, on its own subscription),
+  and the machine's work (browser runs, builds).
+- The main session's 204 minutes from first to last response include the 129-minute wait on
+  the operator.
