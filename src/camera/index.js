@@ -171,7 +171,10 @@ export function passageEye(b, r, d, rIn, door, data) {
     t = [door.c[0] / rTrue, door.c[1] / rTrue, door.c[2] / rTrue];
     q = 1;
   }
-  const rc = clamp(rTrue, rIn + 0.1 * span, rIn + 0.9 * span);
+  // the crossing where the bend peaks: the true one, unless it lies past nine tenths of the
+  // way out (a grazing line of sight on a convex solid); never pulled outward, so from far
+  // away the eye still crosses at the door
+  const rc = Math.min(rTrue, rIn + 0.9 * span);
   const k = r <= rc ? smoothstep(rIn, rc, r) : 1 - smoothstep(rc, d, r);
   if (k === 0) return [r * b[0], r * b[1], r * b[2]];
   const kq = k * q;

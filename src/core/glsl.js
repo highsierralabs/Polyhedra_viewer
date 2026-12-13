@@ -133,7 +133,8 @@ bool psv_inside(vec3 p) {
   return psv_count(p) <= uLayer;
 }
 // From outside: walk the plane crossings ahead in order, counting, until the count falls to
-// the layer: that crossing is the glass entered (its plane is f, facing the eye).
+// the layer: that crossing is the glass entered (its plane is f, facing the eye). Planes
+// crossed at one point (within 1e-6) are counted together.
 bool psv_enter(vec3 ro, vec3 rd, out float t, out int f) {
   f = 0;
   t = 1e9;
@@ -143,15 +144,19 @@ bool psv_enter(vec3 ro, vec3 rd, out float t, out int f) {
     if (s >= uPlaneCount) break;
     float tn = 1e9;
     int jn = -1;
+    int dc = 0;
     for (int j = 0; j < PSV_MAX_PLANES; j++) {
       if (j >= uPlaneCount) break;
       float dn = dot(rd, uPlaneN[j]);
       if (abs(dn) < 1e-7) continue;
       float tj = (uPlaneH[j] - dot(ro, uPlaneN[j])) / dn;
-      if (tj > tc && tj < tn) { tn = tj; jn = j; }
+      if (tj <= tc) continue;
+      int sg = dn > 0.0 ? 1 : -1;
+      if (tj < tn - 1e-6) { tn = tj; jn = j; dc = sg; }
+      else if (tj < tn + 1e-6) dc += sg;
     }
     if (jn < 0) return false;
-    c += dot(rd, uPlaneN[jn]) > 0.0 ? 1 : -1;
+    c += dc;
     tc = tn + 1e-6;
     if (c <= uLayer) { t = max(tn, 0.0); f = jn; return true; }
   }
@@ -176,15 +181,19 @@ float psv_exit(vec3 p, vec3 d, out int f) {
     if (s >= uPlaneCount) break;
     float tn = 1e9;
     int jn = -1;
+    int dc = 0;
     for (int j = 0; j < PSV_MAX_PLANES; j++) {
       if (j >= uPlaneCount) break;
       float dn = dot(d, uPlaneN[j]);
       if (abs(dn) < 1e-7) continue;
       float tj = (uPlaneH[j] - dot(p, uPlaneN[j])) / dn;
-      if (tj > tc && tj < tn) { tn = tj; jn = j; }
+      if (tj <= tc) continue;
+      int sg = dn > 0.0 ? 1 : -1;
+      if (tj < tn - 1e-6) { tn = tj; jn = j; dc = sg; }
+      else if (tj < tn + 1e-6) dc += sg;
     }
     if (jn < 0) return 1e9;
-    c += dot(d, uPlaneN[jn]) > 0.0 ? 1 : -1;
+    c += dc;
     tc = tn + 1e-6;
     if (c > uLayer) { f = jn; return tn; }
   }
@@ -217,7 +226,7 @@ void psv_edge(vec3 p, int f, out float d, out float u, out float edge) {
   vec3 e;
   psv_line(lo, hi, m, e);
   u = dot(p - m, e) / uEdgeLen + 0.5;
-  edge = float(lo * 32 + hi);
+  edge = float(lo * (uPlaneCount <= 20 ? 20 : 32) + hi);
 }
 `;
 

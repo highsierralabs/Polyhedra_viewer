@@ -381,6 +381,8 @@ export function createRenderer(canvas, { scenes, leds, floatTargets: allowFloat 
       freeTargets();
       for (const p of programs.values()) if (p) gl.deleteProgram(p);
       programs.clear();
+      for (const t of creaseTex.values()) gl.deleteTexture(t);
+      creaseTex.clear();
       if (post) for (const p of Object.values(post)) gl.deleteProgram(p);
       post = null;
       fresh = true;

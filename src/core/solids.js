@@ -7,7 +7,7 @@
 // The walls are the region's boundary; a crease is a straight piece of the boundary where
 // two planes meet, found by walking every plane pair's line (creases[]).
 
-import { EDGE_ID_STRIDE, SOLIDS } from '../contracts.js';
+import { EDGE_ID_STRIDE, MAX_PLANES, SOLIDS } from '../contracts.js';
 
 const PHI = (1 + Math.sqrt(5)) / 2;
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -208,7 +208,7 @@ function build(id) {
     const { m, e, pieces } = pairCreases(normals, offsets, layer, a, b);
     pieces.forEach(([s0, s1], k) => {
       if (k > 1) throw new Error(`${id}: more than two creases on one plane pair`);
-      creases.push({ lo: a, hi: b, k, s0, s1, m, e, a: add(m, mul(e, s0)), b: add(m, mul(e, s1)), len: s1 - s0, id: a * EDGE_ID_STRIDE + b + 1024 * k });
+      creases.push({ lo: a, hi: b, k, s0, s1, m, e, a: add(m, mul(e, s0)), b: add(m, mul(e, s1)), len: s1 - s0, id: a * strideOf(N) + b + 1024 * k });
     });
   }
   const lens = creases.map((c) => c.len);
@@ -238,10 +238,22 @@ export function solidData(id) {
   return cache.get(id);
 }
 
-export function edgeId(a, b) { return Math.min(a, b) * EDGE_ID_STRIDE + Math.max(a, b); }
+/**
+ * The edge id stride for a solid of n planes: 20 up to 20 planes, which keeps the ids of
+ * Platonic Solids Viewer (lo * 20 + hi), so its patterns look the same here; 32 above.
+ */
+export function strideOf(n) { return n <= 20 ? 20 : EDGE_ID_STRIDE; }
 
+/** The id of the edge of planes a and b (the first crease on their line) in a solid of n planes. */
+export function edgeId(a, b, n = MAX_PLANES) { return Math.min(a, b) * strideOf(n) + Math.max(a, b); }
+
+/**
+ * p is inside the solid, off its walls: inside even when every plane it lies on (within
+ * 1e-9) is counted as outside. A point on a convex solid's face is not inside (as before);
+ * a point on one of a star's inner planes is, as the shader's count has it.
+ */
 export function isInside(data, p) {
-  return outside(data.normals, data.offsets, p, 1e-9) <= data.layer && !data.normals.some((n, i) => Math.abs(dot(n, p) - data.offsets[i]) < 1e-9);
+  return outside(data.normals, data.offsets, p, -1e-9) <= data.layer;
 }
 
 /** The crease texture: MAX x MAX texels, texel (hi, lo) = (s0, s1) of piece 0 and of piece 1, empty (1e4, -1e4). */

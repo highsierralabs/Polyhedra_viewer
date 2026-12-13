@@ -23,8 +23,9 @@
 //   float uLedGain       the overall brightness: 1 without sound; with sound the level and
 //                        the beat
 //   float uLedBands[16]  the spectrum's bands (with sound) or a slow synthetic signal
-//   float uLedCount      LEDs per edge (sparkle's cells on a strip)
-//   float uLedMid        the solid's midradius: centre to an edge's middle (pulse)
+//   float uLedCount      LEDs per edge of the mean length (the host gives each edge its own count in led_n)
+//   float uLedMid        the solid's midradius from its mean edge: pulse runs from an edge's middle to
+//                        its ends as on a chord of that midradius and the edge's own length led_len
 //
 // The patterns, in PATTERNS order (each a few operations, called at every bounce):
 //   0 rainbow   the palette laid across the solid by world position, drifting
@@ -58,6 +59,11 @@ uniform float uLedGain;
 uniform float uLedBands[16];
 uniform float uLedCount;
 uniform float uLedMid;
+// Set by the host before each led_color call: the LEDs on this edge and its length (an edge
+// of a star is not the solid's mean length). On a Platonic or Archimedean solid they are
+// uLedCount and the edge length, and the patterns are as they were.
+float led_n = 1.0;
+float led_len = 1.0;
 
 vec3 led_pal(float x) {
   x = fract(x + uLedKick);
@@ -89,13 +95,15 @@ vec3 led_color(vec3 pos, float edge, float u) {
     k *= k;
     w = 0.5 * k * k;
   } else if (uLedPattern == 3) {
-    float r = clamp((length(pos) - uLedMid) / max(1.0 - uLedMid, 1e-3), 0.0, 1.0);
+    float hl = led_len * (uc - 0.5);
+    float he = 0.5 * led_len;
+    float r = clamp((sqrt(uLedMid * uLedMid + hl * hl) - uLedMid) / max(sqrt(uLedMid * uLedMid + he * he) - uLedMid, 1e-3), 0.0, 1.0);
     float v = 0.5 + 0.5 * cos(6.2831853 * (r - P.x));
     x = r * 0.3 + P.y;
     b = 0.2 + 0.95 * v * v * v;
   } else if (uLedPattern == 4) {
-    float cu = uc * uLedCount;
-    float cell = min(floor(cu), uLedCount - 1.0);
+    float cu = uc * led_n;
+    float cell = min(floor(cu), led_n - 1.0);
     float t = P.x + fract(h * 61.0 + cell * 0.618034) * 7.0;
     float n = floor(t);
     float on = step(psv_hash21(vec2(edge * 64.0 + cell, mod(n, 900.0))), P.z);

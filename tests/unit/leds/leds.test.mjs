@@ -13,6 +13,7 @@ const SRC = process.env.T03_SRC ? pathToFileURL(join(process.env.T03_SRC, '/')).
 const { DEFAULTS, PALETTES, PATTERNS, SOLIDS, STANDARD_UNIFORMS, STYLES } = await import(`${SRC}contracts.js`);
 const { createLeds, patternTerms, solidSamples, syntheticBands } = await import(`${SRC}leds/index.js`);
 const { PALETTE_COLOURS, paletteColours, palAt, shiftHue } = await import(`${SRC}leds/palettes.js`);
+const { solidData } = await import(`${SRC}core/solids.js`);
 
 const SIL = { on: false, level: 0, bass: 0, mid: 0, treble: 0, beat: 0, bands: new Float32Array(16) };
 const settings = (patch = {}) => ({ ...DEFAULTS, ...patch });
@@ -200,4 +201,37 @@ test('time terms are wrapped phases (no large number reaches the shader)', () =>
     const P = patternTerms(p, T);
     assert.ok(P.every((x) => Number.isFinite(x) && Math.abs(x) <= 900), `${p} ${T}: ${P}`);
   }
+});
+
+test('a star\'s short creases: sparkle flashes on them and pulse runs along them', () => {
+  const s = solidData('gi');
+  const short = s.creases.filter((c) => c.len < 0.3);
+  assert.ok(short.length >= 100);
+  // sparkle, dots, 8 LEDs an edge of the mean length: some dot of a short crease flashes
+  // above the dim base in some frame
+  const leds = createLeds();
+  const sp = settings({ solid: 'gi', pattern: 'sparkle', style: 'dots', leds: 8, palette: 'white' });
+  let flash = 0;
+  for (let k = 1; k <= 200; k++) {
+    leds.uniforms(sp, frameAt(k));
+    for (const c of short.slice(0, 40)) {
+      const n = Math.max(1, Math.floor((c.len * 8) / s.edge + 0.5));
+      for (let i = 0; i < n; i++) {
+        const u = (i + 0.5) / n;
+        const pos = [0, 1, 2].map((j) => c.a[j] + (c.b[j] - c.a[j]) * u);
+        flash = Math.max(flash, Math.max(...leds.mirror(sp, pos, c.id, u, c.len)));
+      }
+    }
+  }
+  assert.ok(flash > 0.6, `the brightest dot on a short crease reached only ${flash}`);
+  // pulse: along one short crease the brightness is not the same from end to end
+  const pl = settings({ solid: 'gi', pattern: 'pulse', palette: 'white' });
+  const l2 = createLeds();
+  l2.uniforms(pl, frameAt(5));
+  const c = short[0];
+  const along = [0.05, 0.25, 0.5, 0.75, 0.95].map((u) => {
+    const pos = [0, 1, 2].map((j) => c.a[j] + (c.b[j] - c.a[j]) * u);
+    return l2.mirror(pl, pos, c.id, u, c.len)[0];
+  });
+  assert.ok(Math.max(...along) - Math.min(...along) > 0.05, `pulse is flat along a short crease: ${along.map((x) => x.toFixed(3))}`);
 });

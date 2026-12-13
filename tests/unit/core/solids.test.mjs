@@ -152,3 +152,11 @@ test('the walls: doors sit on a wall, away from its creases; density and frame s
 test('an unknown id throws', () => {
   assert.throws(() => solidData('sphere'), /unknown solid/);
 });
+
+test('R3: the five Platonic solids keep the edge ids of Platonic Solids Viewer (lo * 20 + hi)', () => {
+  for (const id of ['tetra', 'cube', 'octa', 'dodeca', 'icosa']) {
+    for (const c of solidData(id).creases) assert.equal(c.id, c.lo * 20 + c.hi, `${id} ${c.lo},${c.hi}`);
+  }
+  // a solid of more than 20 planes needs the wider stride, and its ids stay distinct
+  for (const c of solidData('icosid').creases) assert.equal(c.id, c.lo * 32 + c.hi + 1024 * c.k);
+});

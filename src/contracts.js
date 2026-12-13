@@ -240,9 +240,9 @@ Its own names start scn_ and its uniforms uScn.
 
 The LED chunk defines:
   vec3 led_color(vec3 pos, float edge, float u)  the light of the LED at world point pos,
-      on the edge with id edge (lo * 32 + hi for its two face indices lo < hi, plus 1024
-      for the second crease on one plane pair: a whole number below 2048, stable for a
-      solid), at u from 0 to 1 along it (u runs along
+      on the edge with id edge (lo * 20 + hi for its two face indices lo < hi on a solid of
+      20 planes or fewer, as in Platonic Solids Viewer, lo * 32 + hi above, plus 1024 for
+      the second crease on one plane pair: a whole number below 2048, stable for a solid), at u from 0 to 1 along it (u runs along
       normalize(cross(uPlaneN[lo], uPlaneN[hi]))). In dots style the host passes the dot
       centre's pos and u. Linear colour of about 0 to 1, more for a flash; the host
       multiplies by the brightness setting.

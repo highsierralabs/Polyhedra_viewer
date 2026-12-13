@@ -64,13 +64,16 @@ export function solidSamples(id, perEdge = PER_EDGE) {
   if (s) return s;
   const data = solidData(id);
   const points = [];
+  // samples along each crease in proportion to its length (a star's creases differ), so the
+  // lamp's average weighs each by the light it gives
   data.creases.forEach((c) => {
-    for (let j = 0; j < perEdge; j++) {
-      const u = (j + 0.5) / perEdge;
-      points.push({ pos: [0, 1, 2].map((i) => c.a[i] + (c.b[i] - c.a[i]) * u), edge: c.id, u });
+    const k = Math.max(2, Math.round((perEdge * c.len) / data.edge));
+    for (let j = 0; j < k; j++) {
+      const u = (j + 0.5) / k;
+      points.push({ pos: [0, 1, 2].map((i) => c.a[i] + (c.b[i] - c.a[i]) * u), edge: c.id, u, len: c.len });
     }
   });
-  s = { points, edgeIds: data.edgeIds, mid: Math.sqrt(Math.max(0, 1 - (data.edge / 2) ** 2)) };
+  s = { points, edgeIds: data.edgeIds, mid: Math.sqrt(Math.max(0, 1 - (data.edge / 2) ** 2)), edge: data.edge };
   sampleCache.set(key, s);
   return s;
 }
@@ -169,7 +172,10 @@ export function createLeds() {
   }
 
   // The chunk's led_color, mirrored, without uLedGain (the caller multiplies).
-  function ledColor(st, pos, edge, u) {
+  // n: the LEDs on this edge, len: its length (the host's led_n and led_len); by default the
+  // solid's count and mean length.
+  function ledColor(st, pos, edge, u, len = st.samples.edge) {
+    const nLed = Math.max(1, Math.floor((len * st.count) / st.samples.edge + 0.5));
     const P = st.P;
     const h = hash11(edge);
     const uc = clamp(u, 0, 1);
@@ -185,14 +191,16 @@ export function createLeds() {
         break;
       }
       case 3: {
-        const r = clamp((Math.hypot(pos[0], pos[1], pos[2]) - st.mid) / Math.max(1 - st.mid, 1e-3), 0, 1);
+        const hl = len * (uc - 0.5);
+        const he = 0.5 * len;
+        const r = clamp((Math.sqrt(st.mid * st.mid + hl * hl) - st.mid) / Math.max(Math.sqrt(st.mid * st.mid + he * he) - st.mid, 1e-3), 0, 1);
         const v = 0.5 + 0.5 * Math.cos(TAU * (r - P[0]));
         x = r * 0.3 + P[1]; b = 0.2 + 0.95 * v * v * v;
         break;
       }
       case 4: {
-        const cu = uc * st.count;
-        const cell = Math.min(Math.floor(cu), st.count - 1);
+        const cu = uc * nLed;
+        const cell = Math.min(Math.floor(cu), nLed - 1);
         let t = f(P[0]) + fract(h * 61 + cell * 0.618034) * 7;
         const n = Math.floor(t);
         const on = hash21(edge * 64 + cell, n % 900) <= P[2] ? 1 : 0;
@@ -268,7 +276,7 @@ export function createLeds() {
       } else {
         const pts = st.samples.points;
         for (const p of pts) {
-          const c = ledColor(st, p.pos, p.edge, p.u);
+          const c = ledColor(st, p.pos, p.edge, p.u, p.len);
           out[0] += c[0]; out[1] += c[1]; out[2] += c[2];
         }
         for (let k = 0; k < 3; k++) out[k] /= pts.length;
@@ -276,8 +284,9 @@ export function createLeds() {
       return out.map((v) => v * gain);
     },
     clock: () => clock,
-    mirror(settings, pos, edge, u) {
-      return ledColor(frameState(settings), pos, edge, u).map((v) => v * gain);
+    mirror(settings, pos, edge, u, len) {
+      const st = frameState(settings);
+      return ledColor(st, pos, edge, u, len ?? st.samples.edge).map((v) => v * gain);
     },
   };
 }
