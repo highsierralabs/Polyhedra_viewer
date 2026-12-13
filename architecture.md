@@ -149,7 +149,7 @@ is no freeze to request.
 
 Starting values, the build's to move with a decision-log entry:
 
-- Cold first picture in each engine: 3.0 s at most (prototype 2.2 to 2.9 s).
+- Cold first picture in each engine: 3.5 s at most (prototype 2.2 to 2.9 s; moved from 3.0 s, D-07).
 - Frame at 1280x720 on this machine's GPU, any solid, any setting: 8 ms at most.
 - The file: 140 KB at most (prototype 110,894 bytes).
 - Every Platonic Solids Viewer budget not named here stays as it was.
@@ -213,6 +213,7 @@ Order: `T00 -> T01`. One implementer, the orchestrator itself (the session's mod
 | D-04 | LEDs on every crease of a star, valleys included | It is what the prototype drew and it reads as the star; ridges only would leave the great icosahedron's dents dark. A starting value |
 | D-05 | Stars stand on a spike tip; Archimedean solids on their largest face | The viewer's stand already holds a solid on a vertex or a face; this is the pose the prototype drew |
 | D-06 | The orchestrator implements T00 itself | Small mode allows it on a session whose model may build; the prototype is already in its hands |
+| D-07 | 2026-12-12: the cold first picture target goes from 3.0 s to 3.5 s | The repair for light from creases that jut into a star's room (review round 1) brought it to 2.7 to 3.3 s; a starting value, and no commitment rests on it |
 
 ## 10. Open risks
 
