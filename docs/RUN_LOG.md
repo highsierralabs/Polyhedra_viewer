@@ -84,7 +84,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:43, DC-01 measured and written (commit 21:42:49), 74 active minutes. Note: the lines from 21:08 to 21:41 were first written from estimates; corrected here from the request and output files and the commits (I-01)
 - 21:43, the release file, README, build page and notices committed; DC-01 asked
 - 23:52, DC-01 answered (accepted as a limit), 74 active minutes (the wait taken out)
-- 23:55, closeout written, about 77 active minutes
+- 23:54, closeout written, 76 active minutes
 
 **Waits on the operator.**
 
@@ -148,7 +148,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 | | |
 |---|---|
 | How the run ended | Complete with limits the operator approved: DC-01 (inside a star, a ray passing several jutting creases shows the nearest one's light) |
-| Closeout written | 2026-12-12 23:55 |
+| Closeout written | 2026-12-12 23:54 (commit 7545272) |
 | Active time | 74 minutes at the operator's answer, about 80 at this writing, against a ceiling of 240 (three-quarter mark 180 never reached); 129 minutes of waiting on the operator taken out |
 | Review | 3 of 3 rounds used (one on the product, one confirmation, the reserve). Findings, counted once: 15 from the start in round 1 (4 blockers, 2 of the 15 in checks); round 2: 1 incomplete repair (finding 1), 2 partial repairs of LESS findings (5, 12), 3 side effects of repairs, LESS (2 dev tools, 1 helper and comment); round 3: finding 1's second repair incomplete in a narrower case, and 1 fault in the new check (scale). No regression in the product |
 | Release tag | `polyhedra-viewer-v1.0.0`, on the commit after this one |
