@@ -77,6 +77,9 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:15, review round 1 returned (15 findings), 46 active minutes
 - 21:29, repairs batch gated (PASSED, 160.5 s), 60 active minutes
 - 21:31, confirmation round 2 sent, 62 active minutes
+- 21:34, round 2 returned: finding 1 still open; the reserve used (agreed in A7)
+- 21:40, reserve repair gated (PASSED, 32 cases, 163.2 s), 71 active minutes
+- 21:41, reserve confirmation (round 3 of 3) sent, 72 active minutes
 
 **Waits on the operator.**
 
@@ -97,7 +100,8 @@ None so far.
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
 | 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09; output file 21:15 | the product at 2ec7749 | Codex, `codex exec -s read-only` | gpt-6.2-astra (header of the output) | 15: 4 marked BLOCKS, 11 LESS; 2 of them in checks | 15 of 15; blockers: 4 (R1 light from creases jutting into a star's room, R3 edge ids, R2 sparkle and pulse on short creases) | 6b19362: 4 blockers and 5 more fixed; 6 written down as limits (triage-1.md in the review folder) |
-| 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:31 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | | | | |
+| 2 of 2 (confirmation of the repairs; given the findings and the changed paths; may read the build folder, so it can see the run log and the plans) | sent 21:31; output file 21:34 | the repairs 2ec7749..6b19362 | Codex, `codex exec -s read-only` | gpt-6.2-astra | 9 checked: 6 fixed, finding 1 not fixed (BLOCKS R1), 5 and 12 partly; 3 side effects, LESS | finding 1 confirmed open (a repair that was incomplete); the rest LESS, written down as limits (triage-2.md) | daed894 (the reserve repair) |
+| 3 of 3 (the reserve: confirmation of the one repair to finding 1; given that change alone) | sent 21:41 | 7676667..daed894 | Codex, `codex exec -s read-only` | | | | |
 
 ## Decisions made for the operator
 
