@@ -69,7 +69,11 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 20:32, opening questions answered, repository adopted, 3 active minutes
 - 20:47, prototype done (all thirteen solids drawn in three engines), design 1 committed
   (`dc6ab57`), put to the operator with the prototype, 18 active minutes
-- 20:48, design 1 approved, 19 active minutes
+- 20:48, design 1 approved, 19 active minutes; private repository created and pushed with the design tag
+- 20:54, T00 M1 committed (seed and geometry, 205 unit tests pass), 25 active minutes
+- 21:00, T00 M2 committed (stars fitted, all thirteen looked at), 31 active minutes
+- 21:07, T00 M3 committed, T00 done; gate PASSED in 154 s; 38 active minutes
+- 21:09, review round 1 sent to Codex Astra, 40 active minutes
 
 **Waits on the operator.**
 
@@ -89,11 +93,15 @@ None so far.
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
+| 1 of 2 (defects, unprimed: a packet of src, scripts, tests, dev, architecture.md, AGENTS.md, package.json at 2ec7749; no run log, no plans) | sent 21:09 | the product at 2ec7749 | Codex, `codex exec -s read-only` | | | | |
 
 ## Decisions made for the operator
 
 | Date | Decision | Where it is recorded |
 |---|---|---|
+| 2026-12-12 | Keys: 1 to 5 Platonic, 6 to 9 Archimedean, N and Shift+N through all thirteen; the stars have no digit | plans/T00-build.md, Decision log |
+| 2026-12-12 | Stars get a thinner frame (0.014 against 0.034) and half-size LEDs, so the inside of a star is not washed white | plans/T00-build.md, Progress M2 |
+| 2026-12-12 | No stranger's-eyes pass (small mode allows at most one, and it is optional). Why: every control and gesture is the reviewed viewer's, unchanged, with its 30 browser cases passing; the new surface (the picker, the stars, the way in) was looked at in stills and is covered by solids-draw and star-inside; and a subagent started from this session would load AGENTS.md and be no stranger | here |
 
 ## Incidents
 
