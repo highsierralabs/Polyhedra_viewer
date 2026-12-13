@@ -1,0 +1,94 @@
+---
+id: T00-build
+title: Thirteen mirror lamps
+status: draft
+depends_on: []
+owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
+reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
+updated: 2026-12-12
+---
+
+# T00: Thirteen mirror lamps
+
+## 1. Purpose
+
+A user opens one HTML file and can choose any of thirteen solids (the five Platonic, four
+Archimedean, four Kepler-Poinsot) and see it as an infinity-mirror LED lamp, with every
+feature Platonic Solids Viewer has (architecture §1, R1 to R4).
+
+## 2. Context and orientation
+
+- The seed is `Platonic_solids_viewer` at `6f1531e` (v1.1.0): `src/`, `scripts/`,
+  `tests/`, `dev/`, `src/shell.html`. Read-only; copy, never edit it there.
+- The prototype in `.tmp/proto/` (AGENTS.md, "Start here") has the geometry and the GLSL
+  this plan makes into the product. architecture §2 has what it printed.
+- architecture §3 is the model: a solid is planes, offsets and a layer; creases come from
+  a 32 x 32 float texture.
+
+## 3. Scope
+
+Owns the manifest and lockfile, `src/**`, `scripts/**`, `tests/**`, `dev/**`. Not the
+README, the build page, the screenshots, the release file or the notices (T01). Non-goals:
+architecture §1.
+
+## 4. Interfaces
+
+`src/contracts.js` and `src/core/solids.js`, owned here. Nothing is shared with T01 but
+the built file and `scripts/shot.mjs`.
+
+## 5. Plan of work
+
+**M1. Seed and geometry.** Copy the seed's `src/`, `scripts/`, `tests/`, `dev/` (not its
+plans, docs, release file or evidence harness: the harness is not asked for in this
+run, so `scripts/gcg-evidence.mjs` and anything reading `.gcg/` are left out or cut from
+the gate). Rename: page title, output file `dist/polyhedra-viewer.html`, release file
+`docs/release/polyhedra-viewer.html`, the test hook may keep its id. The thirteen solids in
+`src/contracts.js` (Platonic first, then Archimedean, then Kepler-Poinsot; the five keep
+their ids), `MAX_PLANES` 32, the edge id stride 32. `src/core/solids.js` on the plane,
+offset and layer model, with unit tests of the counts and lengths in architecture §2.
+Proof: `npm test` green; the report's counts.
+
+**M2. The trace and everything that reads a solid.** The GLSL of the prototype, written
+properly: one call site for each heavy function, the convex path kept where the layer is
+0. The crease texture in the renderer (made again after a context loss). The camera's way
+inside for a star (the eye in the central cell, no passage through a spike that jumps),
+the first-wall glare inside a star, the frame band on star facets, the studio stand for
+both poses, the LED sampler and pulse midradius, the controls grouped in three families,
+keys for thirteen solids, the auto show over all thirteen. Proof: the sheet of thirteen
+(strips, dots, inside) at 1280x720 and 412x915 looked at; cold first picture and frame
+time against architecture §5.
+
+**M3. Checks.** The seed's browser cases running on the new build, with a star where a
+case names a solid; the new cases of architecture §6; three to five planted faults on the
+output paths a user meets first (a star drawn convex, a missing crease, the address
+codec), each failing a check once. The gate within five minutes.
+
+## 6. Validation and acceptance
+
+- `npm run gate` exits 0 and prints each member's time; total five minutes or less.
+- The geometry tests pass for all thirteen solids.
+- The new browser cases (each solid drawn and distinct; inside and out of a star) pass in
+  the engines architecture §6 names.
+- Cold first picture 3.0 s or less in each engine; frame 8 ms or less at 1280x720
+  (starting values, architecture §5).
+
+Human checks: the look of each solid, inside a star, the stars on the stand; the
+operator's phone for speed and touch.
+
+## 7. Idempotence and recovery
+
+The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are scratch.
+
+## 8. Progress
+
+- [ ] M1 Seed and geometry
+- [ ] M2 The trace and everything that reads a solid
+- [ ] M3 Checks
+
+Failed repairs, by behaviour: none.
+
+## 9. Surprises and discoveries
+
+## 10. Decision log
+
+## 12. Outcomes and retrospective
