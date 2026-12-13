@@ -6,7 +6,7 @@ lamp in one HTML file, the mirrors traced per pixel in a WebGL2 fragment shader.
 from a copy of Platonic Solids Viewer v1.1.0 (the operator's own repository, MIT, commit
 `6f1531e`) and keeps every feature it has.
 
-Status: design 1, put to the operator for approval, not yet approved.
+Status: approved by the operator, 2026-12-12, tag `polyhedra-viewer-design-1`.
 
 Evidence tags: `[O]` observed in this build on this machine (the prototype, 2026-12-12);
 `[N]` observed in `Platonic_solids_viewer` on this machine at the same tool versions,
@@ -179,7 +179,7 @@ the built file, byte for byte).
 
 ## 7. What is agreed
 
-Proposed to the operator; not yet approved. The rows below change only with the
+Approved by the operator on 2026-12-12 (tag `polyhedra-viewer-design-1`). The rows below change only with the
 operator's approval. Everything else in this file is a starting value: the build may
 change it and records why in the decision log (§9).
 

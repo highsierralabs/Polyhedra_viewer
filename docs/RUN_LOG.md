@@ -61,15 +61,21 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 
 | Design | Tag | Approved | The operator's words |
 |---|---|---|---|
+| 1 | `polyhedra-viewer-design-1` | 2026-12-12 20:47 | "Approve and build (Rec.)" (the option chosen in the approval question; no changes asked for) |
 
 ## Clock
 
 - 20:29, run started, 0 active minutes
 - 20:32, opening questions answered, repository adopted, 3 active minutes
+- 20:47, prototype done (all thirteen solids drawn in three engines), design 1 committed
+  (`dc6ab57`), put to the operator with the prototype, 18 active minutes
+- 20:48, design 1 approved, 19 active minutes
 
 **Waits on the operator.**
 
 - Asked about 20:31, answered by 20:32: the opening questions. Under a minute; nothing
+  taken out.
+- Asked about 20:47, answered by 20:47:51: the design approval. Under a minute; nothing
   taken out.
 
 ## Design changes
