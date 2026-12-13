@@ -1,0 +1,24 @@
+{
+  "name": "polyhedra-viewer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Platonic, Archimedean and Kepler-Poinsot solids as infinity-mirror LED lamps in one HTML file: the mirrors are traced per pixel in a WebGL2 fragment shader. No library at run time.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.1 <25"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "check:task": "node scripts/check-task.mjs",
+    "verify": "node scripts/verify.mjs",
+    "gate": "node scripts/gate.mjs",
+    "release:copy": "node scripts/release.mjs copy",
+    "release:check": "node scripts/release.mjs check",
+    "plans:check": "node scripts/plans-check.mjs --unowned"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.64.1"
+  }
+}
