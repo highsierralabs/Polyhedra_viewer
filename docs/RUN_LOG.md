@@ -84,6 +84,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:43, DC-01 measured and written (commit 21:42:49), 74 active minutes. Note: the lines from 21:08 to 21:41 were first written from estimates; corrected here from the request and output files and the commits (I-01)
 - 21:43, the release file, README, build page and notices committed; DC-01 asked
 - 23:52, DC-01 answered (accepted as a limit), 74 active minutes (the wait taken out)
+- 23:55, closeout written, about 77 active minutes
 
 **Waits on the operator.**
 
@@ -146,23 +147,23 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 
 | | |
 |---|---|
-| How the run ended | |
-| Closeout written | |
-| Active time | |
-| Review | |
-| Release tag | |
-| Gate | |
-| Release checks | |
-| Usage at finish | |
-| Build cost | |
-| Tools installed on the machine | |
+| How the run ended | Complete with limits the operator approved: DC-01 (inside a star, a ray passing several jutting creases shows the nearest one's light) |
+| Closeout written | 2026-12-12 23:55 |
+| Active time | 74 minutes at the operator's answer, about 80 at this writing, against a ceiling of 240 (three-quarter mark 180 never reached); 129 minutes of waiting on the operator taken out |
+| Review | 3 of 3 rounds used (one on the product, one confirmation, the reserve). Findings, counted once: 15 from the start in round 1 (4 blockers, 2 of the 15 in checks); round 2: 1 incomplete repair (finding 1), 2 partial repairs of LESS findings (5, 12), 3 side effects of repairs, LESS (2 dev tools, 1 helper and comment); round 3: finding 1's second repair incomplete in a narrower case, and 1 fault in the new check (scale). No regression in the product |
+| Release tag | `polyhedra-viewer-v1.0.0`, on the commit after this one |
+| Gate | `npm run gate` over the release candidate (the reserve repair's product, daed894): PASSED, 5 members, 32 browser runs, 163.2 s at 21:38. Run again over the closeout commit before the tag; the closing report gives that result |
+| Release checks | `npm run release:check`: the release file is the built file (116,138 bytes, sha256 ffff6d33...3419) at 21:43; run again before the tag |
+| Usage at finish | 22% weekly (this session's usage log, 23:53); $26.65 metered for the session, which had no subagents; the reviewer's usage is on another service and not counted |
+| Build cost | 3 h 24 min elapsed to 23:53, 74 minutes active; 204 API responses, 223,900 output tokens; $26.65 metered (main session, all of Claude's work here). Tables in docs/BUILD.md, "Build cost" |
+| Tools installed on the machine | None. The two pinned dev tools went into this build's node_modules; the browsers were already in Playwright's cache |
 
-**Design drift** (`git diff polyhedra-viewer-design-1 -- architecture.md`):
+**Design drift** (`git diff polyhedra-viewer-design-1 -- architecture.md`): DC-01, approved by the operator, adds an R1 reading for stars (D-08), tag `polyhedra-viewer-design-2`. Starting values that moved: the cold first picture target from 3.0 s to 3.5 s (D-07). The status line and the opening of section 7 record the approvals.
 
-**Verified, and how.**
+**Verified, and how.** R1: geometry unit tests against known counts and closed-form edge lengths for all thirteen; solids-draw in Chromium, Firefox and WebKit (each solid lit, no two alike); star-jutting-light (two pixels); stills of all thirteen looked at by the orchestrator at 960x960, 1280x720 and 412x915. R2: the 30 carried-over browser cases plus star-inside; the camera's way in tested for every solid at 20, 60 and 240 fps (one crossing, no jump). R3: decode test, the seed's own codec giving the same settings for eight addresses, and picture comparisons with the seed's release file (void: identical; studio: 0.4% of cells, the drifting backdrop lights, inferred). R4: one-file and no-webgl2 cases. Planted faults: 4 of 4 caught.
 
-**Not verified, and why.**
+**Not verified, and why.** A real phone or tablet (none here; touch synthetic; speed of the stars and 32-face solids unknown); Safari on Apple hardware; sound in a room (synthetic signal); how the README renders on GitHub.
 
-**Unfinished or uncertain.**
+**Unfinished or uncertain.** The DC-01 limit (would be settled by sampling every jutting crease a segment passes, at a frame-time cost not measured). First selection of a large solid pauses 37 to 130 ms on this machine (more on a phone; settled by precomputing the wall samples at build time). Cold first picture 2.7 to 3.3 s. Two dev tools (dev/fixtures/leds.js, dev/leds/probe.js) not updated for led_n and led_len. star-jutting-light assumes trace scale 1. The studio difference against the seed is attributed to capture timing without a test.
 
-**Waiting on the operator.**
+**Waiting on the operator.** Whether to make the repository public and choose a licence; whether this build should replace Platonic Solids Viewer or stay beside it; a row and a section for it in the workspace's CLAUDE.md; a phone check of the stars' speed.
