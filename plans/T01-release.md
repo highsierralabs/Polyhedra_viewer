@@ -5,7 +5,7 @@ status: done
 depends_on: [T00]
 owns: [README.md, docs/BUILD.md, docs/screenshots/**, docs/release/**, THIRD-PARTY-NOTICES.md, plans/T01-release.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer/README.md, ../Platonic_solids_viewer/docs/BUILD.md]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # T01: Release
@@ -38,6 +38,7 @@ page and notices; every link and picture path resolves.
 ## 8. Progress
 
 - [x] 2026-12-12 M1 the release file (116,138 bytes, release:check passes), six stills from it looked at (lead, four in the grid, the controls; no moving picture in small mode), README, build page, notices with the seed's MIT notice and no licence chosen. Links and picture paths checked (below).
+- [x] 2026-12-13 M2 Release 1.0.1 at the operator's request: the family cards of T00 M6. Release file 120,762 bytes, release:check passes; README gains the (?) and the new size. Not redone: the screenshots (docs/screenshots/controls.jpg shows the panel without the (?)).
 
 ## 10. Decision log
 

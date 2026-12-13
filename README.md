@@ -35,7 +35,7 @@ other, and you can fly inside them.
 - **A display piece:** full screen, controls that hide completely, auto-rotate, and an auto
   show that changes the lamp by itself.
 - **Keep it:** save the picture as a PNG, or copy a link that holds the exact look.
-- **One file:** the whole viewer is a single HTML file of about 116 kB with no library. It
+- **One file:** the whole viewer is a single HTML file of about 121 kB with no library. It
   works offline.
 
 ## How to use it
@@ -50,7 +50,8 @@ other, and you can fly inside them.
 | Double-click or double-tap | Bring hidden controls back |
 
 **Change the lamp** with the Controls panel, where the solids are grouped as Platonic,
-Archimedean and Kepler-Poinsot, or from the keyboard:
+Archimedean and Kepler-Poinsot (the (?) beside each family's name opens a short card on
+what the family is and on each of its solids), or from the keyboard:
 
 | Key | What it does |
 |---|---|
