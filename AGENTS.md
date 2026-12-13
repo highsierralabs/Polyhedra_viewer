@@ -17,12 +17,12 @@ Commands, from the build folder. Each was run here on 2026-12-12 `[O]`:
 ```
 npm ci                                   # install the two pinned dev dependencies
 node scripts/plans-check.mjs --unowned   # every plan parses; every file has exactly one owner
-npm run build                            # src/main.js -> dist/polyhedra-viewer.html; prints its bytes (112,853)
-npm test                                 # node --test over tests/unit (206 tests, about 3 s)
-npm run verify                           # the 21 browser cases (31 runs) on dist/ in three engines; about 150 s
+npm run build                            # src/main.js -> dist/polyhedra-viewer.html; prints its bytes (120,762 since T00 M6)
+npm test                                 # node --test over tests/unit (211 tests, about 4 s)
+npm run verify                           # the 22 browser cases (35 runs) on dist/ in three engines; about 170 s
 node scripts/verify.mjs --engine chromium --only <case id>   # one engine, one case
 node scripts/shot.mjs --file <html> --out <png> [--size 412x915] [--engine firefox] [--hash "s=gsd&i=1&r=0&v=0"]
-npm run gate                             # plans-check, imports, unit tests, build, verify; prints each member's time (154 s)
+npm run gate                             # plans-check, imports, unit tests, build, verify; prints each member's time (174 s)
 npm run release:copy                     # dist file -> docs/release/
 npm run release:check                    # the release file is the built file
 ```
@@ -218,7 +218,7 @@ Learned in the wave, T01 to T05 `[O]` (each plan's Outcomes has the detail):
 - **The controls.** Ids: `#psv-bar`, `#psv-b-panel`, `#psv-b-full`, `#psv-b-hide`,
   `#psv-b-help`, `#psv-panel`, `#psv-c-<key>` (a chip is `#psv-c-<key>-<id>`),
   `#psv-a-still`, `#psv-a-link`, `#psv-mic-status` (`data-state`), `#psv-help`,
-  `#psv-help-close`, `#psv-notice`. Hidden controls: the `hidden` attribute on the bar,
+  `#psv-help-close`, `#psv-i-<family>` (the (?) beside a family name), `#psv-info`, `#psv-info-title`, `#psv-info-close` (since 2026-12-13, T00 M6), `#psv-notice`. Hidden controls: the `hidden` attribute on the bar,
   the panel and the help card, `data-psv-ui="hidden"` on `#psv-ui`, and the class
   `psv-nocursor` on the root element. The panel starts open at 700 px of width or
   more, folded below. Keys: 1 to 5, P, L, B, I, A, H, M, F, S, C, the question mark,
