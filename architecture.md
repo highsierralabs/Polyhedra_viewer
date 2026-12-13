@@ -6,7 +6,7 @@ lamp in one HTML file, the mirrors traced per pixel in a WebGL2 fragment shader.
 from a copy of Platonic Solids Viewer v1.1.0 (the operator's own repository, MIT, commit
 `6f1531e`) and keeps every feature it has.
 
-Status: approved by the operator, 2026-12-12, tag `polyhedra-viewer-design-1`.
+Status: approved by the operator, 2026-12-12, tag `polyhedra-viewer-design-1`; revised by DC-01, approved 2026-12-12, tag `polyhedra-viewer-design-2`.
 
 Evidence tags: `[O]` observed in this build on this machine (the prototype, 2026-12-12);
 `[N]` observed in `Platonic_solids_viewer` on this machine at the same tool versions,
@@ -43,6 +43,11 @@ Readings the checks will test:
   outer surface, ridges and valleys: 30 on the small stellated and great stellated
   dodecahedra, 90 on the great dodecahedron, 210 on the great icosahedron `[O]`, as the
   prototype draws them. The glass has no thickness and does not refract, as before.
+- **R1, inside a star** (DC-01, approved by the operator 2026-12-12). Where one reflected
+  ray passes more than one crease that juts into the star's room, the light of the nearest
+  is added; the others are left out. Measured before approval: up to 2.5% of the picture
+  a little dimmer in the worst view (great icosahedron in the studio), 0.06 to 1% inside the
+  stars; the convex solids are not affected.
 - **R2, inside a star.** Going inside puts the eye in the star's central cell; the walls
   seen from there are the star's own (its spikes or its dents), not the inner solid's.
 - **R2, auto show.** It walks all thirteen solids.
@@ -179,7 +184,7 @@ the built file, byte for byte).
 
 ## 7. What is agreed
 
-Approved by the operator on 2026-12-12 (tag `polyhedra-viewer-design-1`). The rows below change only with the
+Approved by the operator on 2026-12-12 (tag `polyhedra-viewer-design-1`); A2's readings revised by DC-01, approved the same day (tag `polyhedra-viewer-design-2`). The rows below change only with the
 operator's approval. Everything else in this file is a starting value: the build may
 change it and records why in the decision log (§9).
 
@@ -213,6 +218,7 @@ Order: `T00 -> T01`. One implementer, the orchestrator itself (the session's mod
 | D-04 | LEDs on every crease of a star, valleys included | It is what the prototype drew and it reads as the star; ridges only would leave the great icosahedron's dents dark. A starting value |
 | D-05 | Stars stand on a spike tip; Archimedean solids on their largest face | The viewer's stand already holds a solid on a vertex or a face; this is the pose the prototype drew |
 | D-06 | The orchestrator implements T00 itself | Small mode allows it on a session whose model may build; the prototype is already in its hands |
+| D-08 | 2026-12-12: DC-01, approved by the operator: inside a star, a ray passing several jutting creases shows the nearest one's light (R1 reading) | Review rounds 1 to 3 found the missing light of jutting creases; two repairs added the nearest, and a third was not the run's to make with the count used up. Measured cost in the run log |
 | D-07 | 2026-12-12: the cold first picture target goes from 3.0 s to 3.5 s | The repair for light from creases that jut into a star's room (review round 1) brought it to 2.7 to 3.3 s; a starting value, and no commitment rests on it |
 
 ## 10. Open risks

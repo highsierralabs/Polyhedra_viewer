@@ -81,7 +81,9 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 - 21:38, reserve repair gated (PASSED, 32 cases, 163.2 s) and committed (21:38:37), 69 active minutes
 - 21:39, reserve confirmation (round 3 of 3) sent (request file 21:38:46), 70 active minutes
 - 21:41, round 3 returned (output file 21:40:49): finding 1 still open; count and reserve used up
-- 21:43, DC-01 measured and written (commit 21:42:49), 74 active minutes. Note: the lines from 21:08 to 21:41 were first written from estimates; corrected here from the request and output files and the commits
+- 21:43, DC-01 measured and written (commit 21:42:49), 74 active minutes. Note: the lines from 21:08 to 21:41 were first written from estimates; corrected here from the request and output files and the commits (I-01)
+- 21:43, the release file, README, build page and notices committed; DC-01 asked
+- 23:52, DC-01 answered (accepted as a limit), 74 active minutes (the wait taken out)
 
 **Waits on the operator.**
 
@@ -89,12 +91,14 @@ platforms testable here. Each is in the design as a non-goal or a gap.
   taken out.
 - Asked about 20:47, answered by 20:47:51: the design approval. Under a minute; nothing
   taken out.
+- Asked 21:43:30, answered 23:52:46: DC-01. Nothing of the run was working (the release
+  file and documents were committed at 21:43:21, before the question): 129 minutes taken out.
 
 ## Design changes
 
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
-| DC-01 | 2026-12-12 21:43 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | asked | |
+| DC-01 | 2026-12-12 21:43 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | approved 23:52: accepted as a limit | `polyhedra-viewer-design-2` |
 
 ### DC-01
 
@@ -106,6 +110,8 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 1. Accept it as a limit (recommended): R1's reading gains "inside a star, a reflected segment that passes more than one crease jutting into the room shows the light of the nearest"; the run closes complete with this limit, releases daed894 as v1.0.0 and pushes it. Cost: none further; the stars lose a little light on up to 2.5% of the picture in the worst view measured.
 2. A continuation with a new count: one more repair (the two or three nearest jutting creases on each segment, as the scratch build does, through the one led_color call) and one Codex confirmation. Cost: about 30 more minutes, more frame time on the stars (not measured yet) and compile time, and no promise that a confirmation finds nothing more (a segment can pass three).
 3. Stop: no release and no tag; the build stays at daed894 on the private remote.
+
+**The operator's answer** (23:52), word for word: "Accept as a limit (Rec.)". Applied as an R1 reading in architecture.md (D-08), design tag `polyhedra-viewer-design-2`.
 
 **Blocked meanwhile.** The release tag and its push. Not blocked: the README, the build page, the stills and the release file, which are the same under options 1 and 3 and are written while the question waits.
 

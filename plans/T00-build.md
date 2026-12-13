@@ -1,7 +1,7 @@
 ---
 id: T00-build
 title: Thirteen mirror lamps
-status: blocked
+status: done
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
@@ -92,6 +92,8 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 Failed repairs, by behaviour: light from creases jutting into a star's room (finding 1): one incomplete repair (6b19362, the nearest candidate only), then the reserve repair. A third is not allowed.
 
 2026-12-12 21:43 blocked: review round 3 (the reserve) found finding 1 still open (a segment passing two jutting creases keeps one). The count is used up and a third repair is not allowed; DC-01 in docs/RUN_LOG.md is with the operator.
+
+2026-12-12 23:52 done: DC-01 approved by the operator ("Accept as a limit (Rec.)"); the remaining gap is an R1 reading (architecture.md, D-08). No product change.
 
 Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
 
