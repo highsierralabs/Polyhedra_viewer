@@ -129,8 +129,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 
 | Id | When | What happened | What it cost | How it stands |
 |---|---|---|---|---|
-
-None so far.
+| I-01 | 2026-12-12 21:43 | Clock lines from 21:08 to 21:41 and two review rows were written with estimated times instead of readings | Times off by up to 7 minutes until corrected | Corrected from the request and output files and the commit times (e835e65); every later time is read from the clock or a file |
 
 ## Resumptions
 
