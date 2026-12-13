@@ -1,7 +1,7 @@
 ---
 id: T00-build
 title: Thirteen mirror lamps
-status: draft
+status: in-progress
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
@@ -81,7 +81,7 @@ The copy in M1 is from a fixed commit and can be redone. `dist/` and `.tmp/` are
 
 ## 8. Progress
 
-- [ ] M1 Seed and geometry
+- [x] 2026-12-12 20:54 M1 Seed and geometry: seed copied from 6f1531e by git archive (src, scripts, tests, dev; the evidence runner script left out); the prototype's geometry and GLSL carried in; page and file renamed; 13 solids in three families; keys 1-9 and N; the camera enters through a door (the centre of a wall piece) so a star is entered once, through a spike face; the stand reads the pose. npm test: 205 pass, 0 fail. Build 112,682 bytes
 - [ ] M2 The trace and everything that reads a solid
 - [ ] M3 Checks
 
@@ -90,5 +90,9 @@ Failed repairs, by behaviour: none.
 ## 9. Surprises and discoveries
 
 ## 10. Decision log
+
+- 2026-12-12 Keys: 1 to 5 the Platonic solids as before, 6 to 9 the Archimedean, N and Shift+N step through all thirteen (the stars have no digit). Why: ten digits do not cover thirteen; N was free.
+- 2026-12-12 The way in: the camera bends toward a door (a wall piece's centre, solidWalls) instead of a face axis; on a convex solid that is the same face centre as before, on a star it is the centre of a spike or dent face. A door is kept with its solid until the passage rests, so a solid switched mid-passage does not move the eye. Why: a star has no single face to cross, and its region is star-shaped about the centre, so a path through a door enters once (unit test over all thirteen at 20, 60 and 240 fps).
+- 2026-12-12 Wall statistics and doors are sampled on a 0.02 grid in each face plane (37 to 130 ms a solid on this machine, once per solid). Why: exact polygon work for the star pieces is more code for a figure used only for the far average and the doors.
 
 ## 12. Outcomes and retrospective

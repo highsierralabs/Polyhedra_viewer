@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Polyhedra Viewer</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;color:#e8e8f0;overflow:hidden;overscroll-behavior:none}
+body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#psv-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+#psv-ui{position:fixed;inset:0;pointer-events:none}
+#psv-ui>*{pointer-events:auto}
+#psv-fallback{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2em;text-align:center;font-size:16px}
+#psv-fallback[hidden]{display:none}
+noscript{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2em;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="psv-canvas" tabindex="0" aria-label="The lamp. Drag to turn, scroll or pinch to zoom."></canvas>
+<div id="psv-ui"></div>
+<div id="psv-fallback" role="alert" hidden>This viewer needs WebGL2, which this browser does not offer here. Try a current Chrome, Firefox, Edge or Safari, or turn on hardware acceleration.</div>
+<noscript>This viewer needs JavaScript.</noscript>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
