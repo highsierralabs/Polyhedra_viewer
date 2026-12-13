@@ -1,7 +1,7 @@
 ---
 id: T01-release
 title: Release
-status: draft
+status: in-progress
 depends_on: [T00]
 owns: [README.md, docs/BUILD.md, docs/screenshots/**, docs/release/**, THIRD-PARTY-NOTICES.md, plans/T01-release.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer/README.md, ../Platonic_solids_viewer/docs/BUILD.md]
