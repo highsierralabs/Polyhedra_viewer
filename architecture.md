@@ -71,6 +71,8 @@ Gaps known now, which the closeout will repeat:
 - **Phone speed.** The 32-face solids cost about four times the dodecahedron per pixel
   `[O]`; the viewer's resolution scaler lowers the resolution to hold the frame time `[N]`,
   but nothing here runs on a phone. The operator's phone and tablet are the check.
+  2026-12-16: the operator reported the release works well on a Pixel 9 Pro XL (by hand,
+  nothing measured); the tablet is not tried.
 - Carried from Platonic Solids Viewer `[N]`: touch only by synthetic events; the
   microphone only on an https or local page; sound checked with a synthetic signal;
   Safari on Apple hardware not verified; full screen in a headless browser does not resize.
