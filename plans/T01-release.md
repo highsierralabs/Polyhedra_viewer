@@ -1,7 +1,7 @@
 ---
 id: T01-release
 title: Release
-status: in-progress
+status: done
 depends_on: [T00]
 owns: [README.md, docs/BUILD.md, docs/screenshots/**, docs/release/**, THIRD-PARTY-NOTICES.md, LICENSE, .github/**, plans/T01-release.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer/README.md, ../Platonic_solids_viewer/docs/BUILD.md, ../Platonic_solids_viewer/plans/T09-public-release.md, ../Platonic_solids_viewer/.github/workflows/pages.yml]
@@ -60,7 +60,7 @@ its source, run the workflow, set the repository's website field to the site.
 - [x] 2026-12-12 M1 the release file (116,138 bytes, release:check passes), six stills from it looked at (lead, four in the grid, the controls; no moving picture in small mode), README, build page, notices with the seed's MIT notice and no licence chosen. Links and picture paths checked (below).
 - [x] 2026-12-13 M2 Release 1.0.1 at the operator's request: the family cards of T00 M6. Release file 120,762 bytes, release:check passes; README gains the (?) and the new size. Not redone: the screenshots (docs/screenshots/controls.jpg shows the panel without the (?)).
 
-- [ ] 2026-12-16 M3 Public release. Done locally, not committed: `LICENSE`, the workflow, the README (link to the site first, the file second; the lead still links to the site; "whoever opens the same file with it" became "whoever opens it", since a link to the site now works for anyone; the licence section), the build page's site line, the notices' licence line. Waiting on the operator's word: the commit, the push, the visibility, Pages, the website field.
+- [x] 2026-12-16 M3 Public release. `LICENSE`, the workflow, the README (link to the site first, the file second; the lead still links to the site; "whoever opens the same file with it" became "whoever opens it", since a link to the site now works for anyone; the licence section), the build page's site line, the notices' licence line. Gate PASSED over the tree (5 members, 35 cases, 177.5 s); release:check passes (120,762 bytes, sha256 f18c36be...1028e); the kit 1.1 scan clean on every commit published and on the new tree. On the operator's word ("Go"): committed as 4a3e56f, 7e518de, 3d4eecd and 24ff939, tagged `polyhedra-viewer-design-3`, pushed; the repository made public at 08:07:40; Pages switched on with the workflow as its source. The push's own run (49841780474) built and skipped the deploy, the push having come while the repository was private; the run started by hand (49841926716) built and deployed. At 08:08:48 the site's index and `polyhedra-viewer.html` each answered 200 with 120,762 bytes whose sha256 is the release file's, and `LICENSE` answered with the committed file's bytes. Website field set to the site.
 
 ## 10. Decision log
 
@@ -71,3 +71,5 @@ its source, run the workflow, set the repository's website field to the site.
 ## 12. Outcomes and retrospective
 
 Done. The README is a showcase in Platonic Solids Viewer's form; its keys and gestures were read from src/ui/keys.js and src/input/gestures.js. The build cost sections were written by the orchestrator at the closeout. Not verified: how the README renders on GitHub (only its paths were checked).
+
+M3: the repository is public under MIT, the README opens with the site, and the site serves the gated release file byte for byte. Not verified: the app opened from the site in a browser (only its bytes were compared), and on a phone; GitHub had not yet shown the licence in the repository's details a minute after the change. Not done, and not asked for: branch protection on `main`.
