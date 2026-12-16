@@ -100,6 +100,7 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
 | DC-01 | 2026-12-12 21:43 | A2 (R1, "the true mirror images of the LEDs in that solid's own walls") | Inside a star a reflected segment that passes two creases jutting into the room shows the light of one of them | approved 23:52: accepted as a limit | `polyhedra-viewer-design-2` |
+| DC-02 | 2026-12-16, before 07:56, the first clock reading of that session (after the run) | A3 (no licence file, nothing public), A6 (a private repository) | MIT, the repository public, a Pages site that serves the committed release file, beside Platonic Solids Viewer | approved 2026-12-16 | `polyhedra-viewer-design-3` |
 
 ### DC-01
 
@@ -115,6 +116,18 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 **The operator's answer** (23:52), word for word: "Accept as a limit (Rec.)". Applied as an R1 reading in architecture.md (D-08), design tag `polyhedra-viewer-design-2`.
 
 **Blocked meanwhile.** The release tag and its push. Not blocked: the README, the build page, the stills and the release file, which are the same under options 1 and 3 and are written while the question waits.
+
+### DC-02
+
+**Agreed items.** A3: "no licence file, nothing public". A6: "a private GitHub repository".
+
+**Asked.** After the run, on 2026-12-16, the operator: "I also want to add the polyhedra viewer to my github.io so people can try it from the repo page."
+
+**Evidence.** A Pages site is public whatever the repository's visibility; serving one from a private repository needs a paid plan (from memory, not checked: the account's plan was not readable). No `highsierralabs.github.io` user-site repository exists, so the address is a project site, as for the operator's other builds. The kit 1.1 safety scan, which reads binary files too, found nothing in any of the 27 commits; every commit's author and committer is the repo-local noreply address.
+
+**Options put** (each with a recommendation): make the repository public; MIT, as the seed; beside Platonic Solids Viewer, not replacing it; publish the history as is; hooks to kit 1.1 before the push; the repository's website field set to the site.
+
+**The operator's answer**, word for word: "Looks good. All approved as recommended. Proceed." Work in `plans/T01-release.md` M3; the commit, the push, the visibility and Pages each wait for the operator's word after the diff.
 
 ## Reviews
 
@@ -167,3 +180,5 @@ platforms testable here. Each is in the design as a non-goal or a gap.
 **Unfinished or uncertain.** The DC-01 limit (would be settled by sampling every jutting crease a segment passes, at a frame-time cost not measured). First selection of a large solid pauses 37 to 130 ms on this machine (more on a phone; settled by precomputing the wall samples at build time). Cold first picture 2.7 to 3.3 s. Two dev tools (dev/fixtures/leds.js, dev/leds/probe.js) not updated for led_n and led_len. star-jutting-light assumes trace scale 1. The studio difference against the seed is attributed to capture timing without a test.
 
 **Waiting on the operator.** Whether to make the repository public and choose a licence; whether this build should replace Platonic Solids Viewer or stay beside it; a row and a section for it in the workspace's CLAUDE.md; a phone check of the stars' speed.
+
+**Since the closeout.** 2026-12-13: release 1.0.1, the family cards (T00 M6, T01 M2). 2026-12-16: the first two questions above decided by DC-02 (MIT, public, a Pages site; beside Platonic Solids Viewer). Still open: the workspace's CLAUDE.md row, the phone check.

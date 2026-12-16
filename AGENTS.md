@@ -281,10 +281,14 @@ Never claim a check you did not run. A check proves only what it tested.
 - Branch `main`, direct commits by the orchestrator only, one per finished milestone or
   task. Subjects open with the owner: `T00: `, `T00 M2: ` or `RUN: `; ASCII only; 72
   characters or fewer; no AI attribution. The `commit-msg` hook enforces all of it.
-- The remote is the private `highsierralabs/Polyhedra_viewer`, pushed by the orchestrator at
-  milestones and at the release, with the gate green over the committed tree. Nothing is
-  public.
-- Hooks: `.githooks/`, switched on per clone with `git config core.hooksPath .githooks`.
+- The remote is `highsierralabs/Polyhedra_viewer`, public under the MIT licence since
+  2026-12-16 (DC-02). A push to `main` republishes the site (`.github/workflows/pages.yml`
+  copies the committed `docs/release/polyhedra-viewer.html` to
+  https://highsierralabs.github.io/Polyhedra_viewer/ and rebuilds nothing). Commit and push
+  only when the operator asks, with the gate green over the committed tree; check a commit
+  for user-home paths, host names and secrets before it goes up (the `pre-push` hook scans,
+  binary files included since kit 1.1).
+- Hooks: `.githooks/` (kit 1.1), switched on per clone with `git config core.hooksPath .githooks`.
 - Not tracked: `node_modules/`, `dist/`, `.tmp/`.
 - The rest is in `docs/GOVERNANCE.md`.
 

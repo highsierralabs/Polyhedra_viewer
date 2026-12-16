@@ -6,7 +6,7 @@ lamp in one HTML file, the mirrors traced per pixel in a WebGL2 fragment shader.
 from a copy of Platonic Solids Viewer v1.1.0 (the operator's own repository, MIT, commit
 `6f1531e`) and keeps every feature it has.
 
-Status: approved by the operator, 2026-12-12, tag `polyhedra-viewer-design-1`; revised by DC-01, approved 2026-12-12, tag `polyhedra-viewer-design-2`.
+Status: approved by the operator, 2026-12-12, tag `polyhedra-viewer-design-1`; revised by DC-01, approved 2026-12-12, tag `polyhedra-viewer-design-2`; revised by DC-02 (public under MIT, a Pages site), approved 2026-12-16, tag `polyhedra-viewer-design-3`.
 
 Evidence tags: `[O]` observed in this build on this machine (the prototype, 2026-12-12);
 `[N]` observed in `Platonic_solids_viewer` on this machine at the same tool versions,
@@ -62,7 +62,9 @@ Non-goals for this release:
   is the operator's decision.
 - As in Platonic Solids Viewer: no sound source but the microphone, no pattern editor, no
   video export, no installable app, no virtual reality, simplified glass optics.
-- No licence file, and nothing is made public: both are the operator's decisions.
+- The licence and going public were left as the operator's decisions; decided on
+  2026-12-16 (DC-02): MIT, a public repository and a GitHub Pages site that serves the
+  release file, beside Platonic Solids Viewer, which stays as it is.
 
 Gaps known now, which the closeout will repeat:
 
@@ -184,7 +186,7 @@ the built file, byte for byte).
 
 ## 7. What is agreed
 
-Approved by the operator on 2026-12-12 (tag `polyhedra-viewer-design-1`); A2's readings revised by DC-01, approved the same day (tag `polyhedra-viewer-design-2`). The rows below change only with the
+Approved by the operator on 2026-12-12 (tag `polyhedra-viewer-design-1`); A2's readings revised by DC-01, approved the same day (tag `polyhedra-viewer-design-2`); A3 and A6 revised by DC-02, approved 2026-12-16 (tag `polyhedra-viewer-design-3`). The rows below change only with the
 operator's approval. Everything else in this file is a starting value: the build may
 change it and records why in the decision log (§9).
 
@@ -192,10 +194,10 @@ change it and records why in the decision log (§9).
 |---|---|---|
 | A1 | The user gets what the headings of §1 "What the user gets" name; the detail under each is a starting value | §1 |
 | A2 | Requirements R1 to R4 as worded in §1, read as "Readings" says. The numbers and methods in §5 and §6 are targets, not part of this row | §1 |
-| A3 | The thirteen solids named in §1, and no others: the non-goals stay non-goals (no other Archimedean or star solids, no change to `Platonic_solids_viewer`, the viewer's own non-goals, no licence file, nothing public) | §1 |
+| A3 | The thirteen solids named in §1, and no others: the non-goals stay non-goals (no other Archimedean or star solids, no change to `Platonic_solids_viewer`, the viewer's own non-goals). Since DC-02: an MIT licence file, and the repository and its site public | §1 |
 | A4 | A new repository started from a copy of Platonic Solids Viewer v1.1.0, keeping all its features; one HTML file with no library at run time | answers, §2 |
 | A5 | The reflections are traced per pixel on WebGL2 in each solid's own walls, the stars' star-shaped rooms included | §3 |
-| A6 | Delivery: a private GitHub repository, `highsierralabs/Polyhedra_viewer`, pushed at milestones and at the release | answers |
+| A6 | Delivery: a GitHub repository, `highsierralabs/Polyhedra_viewer`, pushed at milestones and at the release; private until DC-02, then public, with a GitHub Pages site at https://highsierralabs.github.io/Polyhedra_viewer/ that serves the committed release file | answers, DC-02 |
 | A7 | Small mode. Review: one Codex `gpt-6.2-astra` round and one confirmation, and one more repair and confirmation held for a blocker; every pass counted. Ceiling: 240 minutes of active time | answers, local notes |
 
 ## 8. Task decomposition
@@ -203,7 +205,7 @@ change it and records why in the decision log (§9).
 | Task | Plan | Owns | Needs |
 |---|---|---|---|
 | T00 | `plans/T00-build.md` | the manifest and lockfile, `src/**`, `scripts/**`, `tests/**`, `dev/**` | the approval |
-| T01 | `plans/T01-release.md` | `README.md`, `docs/BUILD.md`, `docs/screenshots/**`, `docs/release/**`, `THIRD-PARTY-NOTICES.md` | T00 |
+| T01 | `plans/T01-release.md` | `README.md`, `docs/BUILD.md`, `docs/screenshots/**`, `docs/release/**`, `THIRD-PARTY-NOTICES.md`; since DC-02 `LICENSE` and `.github/**` | T00 |
 
 Order: `T00 -> T01`. One implementer, the orchestrator itself (the session's model, Opus
 5.5, which the local notes let build).
@@ -219,6 +221,7 @@ Order: `T00 -> T01`. One implementer, the orchestrator itself (the session's mod
 | D-05 | Stars stand on a spike tip; Archimedean solids on their largest face | The viewer's stand already holds a solid on a vertex or a face; this is the pose the prototype drew |
 | D-06 | The orchestrator implements T00 itself | Small mode allows it on a session whose model may build; the prototype is already in its hands |
 | D-08 | 2026-12-12: DC-01, approved by the operator: inside a star, a ray passing several jutting creases shows the nearest one's light (R1 reading) | Review rounds 1 to 3 found the missing light of jutting creases; two repairs added the nearest, and a third was not the run's to make with the count used up. Measured cost in the run log |
+| D-09 | 2026-12-16: DC-02, approved by the operator: MIT, the repository public, a Pages site serving the committed release file (A3, A6) | The operator asked for the viewer on github.io so people can try it from the repository's page. A Pages site is public whatever the repository's visibility, and a private repository's site needs a paid plan `[M]`, so the site means going public; MIT is the licence of the code it started from, the operator's own |
 | D-07 | 2026-12-12: the cold first picture target goes from 3.0 s to 3.5 s | The repair for light from creases that jut into a star's room (review round 1) brought it to 2.7 to 3.3 s; a starting value, and no commitment rests on it |
 
 ## 10. Open risks

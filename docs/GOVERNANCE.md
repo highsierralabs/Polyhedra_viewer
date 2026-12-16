@@ -17,8 +17,8 @@ task branches are pushed.
 | Tag scheme | `polyhedra-viewer-design-<n>` for the approved design and each approved revision of it; `polyhedra-viewer-vX.Y.Z` for releases. Annotated, never moved |
 | Line endings | LF-normalized (`* text=auto eol=lf`) |
 | Gate command | `npm run gate` (which runs `node scripts/plans-check.mjs --unowned` among its members). Before the build plan has built the gate: `node scripts/plans-check.mjs --unowned` alone |
-| Who pushes, and when | The orchestrator, to the private remote `highsierralabs/Polyhedra_viewer`, at milestones and at the release, as the operator approved in the opening answers (2026-12-12) |
-| A push publishes | Treated as yes, so the tree stays fit to publish. Nothing is public |
+| Who pushes, and when | Only when the operator asks, to `highsierralabs/Polyhedra_viewer`. (During the first build the orchestrator pushed to the then private remote at milestones and at the release, as the operator approved in the opening answers, 2026-12-12) |
+| A push publishes | Yes, since DC-02 (2026-12-16): the repository is public under MIT, and a push to `main` republishes the site (`.github/workflows/pages.yml` copies the committed release file to https://highsierralabs.github.io/Polyhedra_viewer/ and rebuilds nothing). The hooks are kit 1.1, whose scan reads binary files too |
 | Gate-then-amend | Off |
 | Parallel work | Shared tree. Each plan's `owns` list is its set of paths; the orchestrator holds RUN's |
 
