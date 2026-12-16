@@ -78,11 +78,16 @@ through a wall piece's centre (the camera tests).
 after each change, the controls at desktop and phone sizes. The README's pictures were looked
 at before they went in.
 
+**On a phone, by hand.** The operator tried the released viewer on a Pixel 9 Pro XL on
+2026-12-16 and reported, word for word: "It works well on the phone." A report by hand, not
+a measurement: no frame time was read there, and which solids, settings and gestures were
+tried was not recorded.
+
 **Not verified.**
 
-- **A real phone or tablet.** Touch was driven by synthetic events in desktop browsers; how
-  fast the stars and the 32-face solids run on the operator's Android phone and tablet is
-  unknown.
+- **A tablet, and measured speed on a phone.** In the checks, touch was driven by synthetic
+  events in desktop browsers; the phone above was tried by hand only, and the operator's
+  tablet has not been tried.
 - **Safari on Apple hardware.** WebKit ran through Playwright on Windows only.
 - **Sound in a room.** The microphone was a synthetic signal, as in Platonic Solids Viewer.
 

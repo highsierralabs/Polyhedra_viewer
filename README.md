@@ -97,9 +97,9 @@ link never switches the microphone on.
   so a small part of some star views is a little dimmer than a full trace would be.
 - The stars and the 32-face Archimedean solids take more work per pixel than the Platonic
   solids; on a slower device the viewer lowers its resolution to keep moving.
-- It was built and checked on a desktop with a discrete GPU in Chromium, Firefox and WebKit.
-  It has not been verified on a real phone or tablet, with real sound in a room, or in Safari
-  on Apple hardware.
+- It was built and checked on a desktop with a discrete GPU in Chromium, Firefox and WebKit,
+  and tried by hand on a phone, a Pixel 9 Pro XL, where it works well. It has not been tried
+  on a tablet, with real sound in a room, or in Safari on Apple hardware.
 - Every known limit is listed in [docs/BUILD.md](docs/BUILD.md#known-limits).
 
 ## Under the hood
