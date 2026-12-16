@@ -30,7 +30,9 @@ node scripts/shot.mjs --file dist/polyhedra-viewer.html --out x.png --hash "s=gs
 ```
 
 The released file is [`docs/release/polyhedra-viewer.html`](release/polyhedra-viewer.html),
-copied from `dist/` after a green gate. There is no site: the repository is private.
+copied from `dist/` after a green gate. The site, https://highsierralabs.github.io/Polyhedra_viewer/,
+serves that committed file byte for byte: `.github/workflows/pages.yml` copies it on every push
+to `main` and rebuilds nothing.
 
 ## What was checked, and what was not
 

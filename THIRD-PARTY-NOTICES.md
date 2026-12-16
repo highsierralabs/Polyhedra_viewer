@@ -48,7 +48,7 @@ released there under the MIT licence. Its notice, as that repository's `LICENSE`
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
-No licence has been chosen for this build itself.
+The build itself is under the MIT licence: see `LICENSE`.
 
 ## The development tools
 

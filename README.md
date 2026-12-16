@@ -1,7 +1,8 @@
 # Polyhedra Viewer
 
-**Open [`docs/release/polyhedra-viewer.html`](docs/release/polyhedra-viewer.html) in a browser:
-download the one file and double-click it. Nothing to install.**
+**[Open the app](https://highsierralabs.github.io/Polyhedra_viewer/)** - it runs in your browser, with nothing to install.
+Or download the one file, [`docs/release/polyhedra-viewer.html`](docs/release/polyhedra-viewer.html),
+and open it from disk.
 
 Thirteen polyhedra as infinity-mirror LED lamps: the five Platonic solids, four Archimedean
 solids and all four Kepler-Poinsot star polyhedra. Each lamp has a dark frame, LEDs along every
@@ -10,7 +11,7 @@ depth. Every reflection is worked out live, for every pixel, in the solid's own 
 includes the stars, whose rooms are star-shaped: their spikes and dents reflect into each
 other, and you can fly inside them.
 
-![The great stellated dodecahedron in the dark studio](docs/screenshots/lead.jpg)
+[![The great stellated dodecahedron in the dark studio](docs/screenshots/lead.jpg)](https://highsierralabs.github.io/Polyhedra_viewer/)
 
 | | |
 |---|---|
@@ -76,8 +77,8 @@ what the family is and on each of its solids), or from the keyboard:
 ## Sharing a look
 
 The page address always holds the current look: the solid, the LEDs, the setting and the
-viewpoint. Copy it (the Copy link button, or `C`) and whoever opens the same file with it
-sees the same lamp. A link made by
+viewpoint. Copy it (the Copy link button, or `C`) and whoever opens it sees the same lamp.
+A link made by
 [Platonic Solids Viewer](https://github.com/highsierralabs/Platonic_solids_viewer) opens here
 with the same look.
 
@@ -114,8 +115,9 @@ by whom, and the design are in [docs/BUILD.md](docs/BUILD.md),
 
 ## Licence
 
-No licence has been chosen for this build. Its code started as a copy of Platonic Solids
-Viewer, whose MIT notice is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). Its code started as a copy of Platonic Solids Viewer, also MIT; that notice
+and the notices for the two development tools are in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Nothing from a third party ships in the app.
 
 ## Build cost
 
