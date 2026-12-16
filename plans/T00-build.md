@@ -5,7 +5,7 @@ status: done
 depends_on: []
 owns: [package.json, package-lock.json, src/**, scripts/**, tests/**, dev/**, plans/T00-build.md]
 reads: [architecture.md, AGENTS.md, ../Platonic_solids_viewer (read-only, the seed at 6f1531e)]
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
 # T00: Thirteen mirror lamps
@@ -96,6 +96,8 @@ Failed repairs, by behaviour: light from creases jutting into a star's room (fin
 2026-12-12 23:52 done: DC-01 approved by the operator ("Accept as a limit (Rec.)"); the remaining gap is an R1 reading (architecture.md, D-08). No product change.
 
 - [x] 2026-12-13 M6 Family cards (operator request after the release): a (?) beside each family name in the Solid list (#psv-i-<family>) opens that family's card (#psv-info): what the family is, a line of history, and each of its solids here with its faces. Words in src/ui/about.js; the card sits left of the panel on a wide view and above it below 600 px, so the panel stays usable; it closes by its button, a second press of its (?), Escape, the help card or hiding the controls, and focus returns to its (?). Checks: unit test about.test.mjs (every family has a card listing its own solids in order; the face counts add up to the planes of solidData); browser case family-info in three engines. First run failed in Firefox and WebKit at 640x360: the card, centered like the help card, covered the next (?); moved beside the panel (and its rule given the specificity to beat the help card's). Looked at: the panel and the three cards at 1280x720, two cards at 412x915 (Chromium). npm test 211 pass. Build 120,762 bytes. Gate PASSED, 35 cases, 173.6 s
+
+- [x] 2026-12-16 One line for T01 M3 (DC-02, the public release): `"license": "MIT"` in `package.json`. `"private": true` stays: it keeps the package off npm and has nothing to do with the repository. No product change.
 
 Polish list (for the closeout; small mode has no polish task): the inside of the great icosahedron is still the brightest view; the truncated icosahedron at phone size hides its stand's legs.
 
